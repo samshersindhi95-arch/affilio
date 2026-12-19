@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08152f">
+<title>AFFILIO | LEARN • CONNECT • GROW</title>
+<style>
+:root{--navy:#08152f;--navy2:#10264d;--blue:#1677ff;--cyan:#27d7ee;--gold:#f3c96b;--white:#f8fbff;--muted:#aebbd2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f8ff;color:#14213b;font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff1c}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:25px;font-weight:900;letter-spacing:1.5px;color:white}.brand span{color:var(--gold)}
+nav{display:flex;align-items:center;gap:23px;font-size:14px;color:#d9e5fa}nav a:hover{color:var(--gold)}
+.actions{display:flex;gap:10px}.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid transparent}
+.btn-outline{border-color:#7185a8;color:white}.btn-gold{background:linear-gradient(120deg,#f5d98e,#dca83c);color:#17213a}
+.menu{display:none;color:white;background:none;border:1px solid #7185a8;border-radius:8px;padding:8px 11px}
+.hero{background:radial-gradient(circle at 80% 20%,#174e91 0,#10264d 32%,#08152f 72%);color:white;padding:86px 0 92px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,5.5vw,65px);line-height:1.06;margin:16px 0;color:white}
+h1 em{font-style:normal;color:var(--cyan)}.hero p{color:#c4d2e9;font-size:17px;line-height:1.7;max-width:590px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.visual{min-height:300px;border:1px solid #ffffff30;border-radius:28px;background:linear-gradient(145deg,#1c4d83aa,#10264d99);display:grid;place-items:center;position:relative;box-shadow:0 25px 80px #0005}
+.orbit{width:210px;height:210px;border:2px solid #27d7ee88;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 50px #27d7ee33}
+.big-a{font-size:118px;font-weight:900;color:var(--gold);text-shadow:0 0 35px #f3c96b66}
+.float{position:absolute;background:#10264d;border:1px solid #ffffff35;border-radius:13px;padding:12px 15px;color:#fff;font-weight:700}.f1{top:28px;left:20px}.f2{right:18px;bottom:35px}
+section{padding:72px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 36px}.section-head h2{font-size:34px;margin:0 0 12px;color:#10264d}.section-head p{color:#65738c;line-height:1.6;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature,.package{background:white;border:1px solid #e4eaf5;border-radius:18px;padding:24px;box-shadow:0 10px 30px #10264d08}
+.icon{width:44px;height:44px;border-radius:13px;background:#e9f5ff;color:#1677ff;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.feature h3{margin:0 0 9px;color:#10264d}.feature p{margin:0;color:#697891;line-height:1.6;font-size:14px}
+.packages{background:#edf3fc}.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.package{text-align:center}.package h3{margin:5px 0;color:#10264d}.price{font-size:32px;font-weight:900;color:#1677ff;margin:14px 0}.package p{font-size:13px;color:#748198;line-height:1.5}.package .btn{background:#10264d;color:white;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{text-align:center;padding:20px 14px}.number{width:42px;height:42px;border-radius:50%;background:#10264d;color:var(--gold);display:grid;place-items:center;margin:0 auto 13px;font-weight:900}
+.cta{background:linear-gradient(120deg,#10264d,#08152f);color:white;text-align:center;border-radius:24px;padding:48px 25px}.cta h2{color:white;margin:0 0 12px;font-size:32px}.cta p{color:#c4d2e9;line-height:1.6}
+footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#91a1bd}
+@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#08152f;padding:20px;flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}.actions .btn-outline{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:250px}.features,.package-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{height:66px}.brand{font-size:21px}.nav.open nav{top:66px}.hero{padding:60px 0}.hero p{font-size:15px}.features,.package-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}section{padding:55px 0}.section-head h2{font-size:28px}.visual{min-height:220px}.orbit{width:165px;height:165px}.big-a{font-size:95px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav" id="nav">
+<a class="brand" href="#">AFFI<span>LIO</span></a>
+<nav>
+<a href="#home">Home</a><a href="#about">About</a><a href="#packages">Packages</a><a href="#training">Training</a><a href="#contact">Contact</a>
+</nav>
+<div class="actions"><a class="btn btn-outline" href="#login">Login</a><a class="btn btn-gold" href="#register">Register</a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Open menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">LEARN • CONNECT • GROW</div><h1>Build Skills.<br><em>Grow Together.</em></h1><p>AFFILIO एक learning और affiliate platform का प्रस्तावित home page है। यहाँ आप platform की जानकारी, उपलब्ध packages और training details देख सकेंगे।</p><div class="hero-buttons"><a class="btn btn-gold" href="#packages">Explore Packages</a><a class="btn btn-outline" href="#about">Learn More</a></div></div>
+<div class="visual" aria-label="AFFILIO brand visual placeholder"><div class="orbit"><div class="big-a">A</div></div><div class="float f1">✦ LEARN</div><div class="float f2">↗ GROW</div></div>
+</div></section>
+<section id="about"><div class="wrap"><div class="section-head"><h2>Welcome to AFFILIO</h2><p>एक साफ, सरल और mobile-friendly platform experience — सीखने, जानकारी पाने और community से जुड़ने के लिए।</p></div><div class="features">
+<article class="feature"><div class="icon">▣</div><h3>Learning Center</h3><p>Package के अनुसार उपलब्ध training content और YouTube lessons।</p></article>
+<article class="feature"><div class="icon">◎</div><h3>Personal Dashboard</h3><p>Account, package details, activity और transaction status एक जगह।</p></article>
+<article class="feature"><div class="icon">↗</div><h3>Referral Tracking</h3><p>Referral source और eligible genuine sales की स्थिति स्पष्ट रूप से देखना।</p></article>
+</div></div></section>
+<section class="packages" id="packages"><div class="wrap"><div class="section-head"><h2>Explore Packages</h2><p>नीचे प्रस्तावित package tiers हैं। Features, pricing और terms प्रकाशित करने से पहले Admin द्वारा verify किए जाएँगे।</p></div><div class="package-grid">
+<div class="package"><h3>Basic</h3><div class="price">₹200</div><p>Basic access tier</p><a class="btn" href="#register">View Details</a></div>
+<div class="package"><h3>Starter</h3><div class="price">₹800</div><p>Basic + Level 2 access</p><a class="btn" href="#register">View Details</a></div>
+<div class="package"><h3>Growth</h3><div class="price">₹1,500</div><p>Up to Level 3 access</p><a class="btn" href="#register">View Details</a></div>
+<div class="package"><h3>Pro</h3><div class="price">₹2,000</div><p>Up to Level 4 access</p><a class="btn" href="#register">View Details</a></div>
+<div class="package"><h3>Premium</h3><div class="price">₹5,000</div><p>Up to Level 5 access</p><a class="btn" href="#register">View Details</a></div>
+<div class="package"><h3>Elite</h3><div class="price">₹9,000</div><p>All available training levels</p><a class="btn" href="#register">View Details</a></div>
+</div></div></section>
+<section id="training"><div class="wrap"><div class="section-head"><h2>Training Center</h2><p>Package-wise learning videos यहाँ उपलब्ध होंगे। Training links Admin द्वारा जोड़े जाएँगे।</p></div><div class="cta"><h2>Learn at Your Own Pace</h2><p>Video lessons और learning resources एक ही जगह।</p><a class="btn btn-gold" href="#register">Get Started</a></div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><h2>Ready to Explore AFFILIO?</h2><p>Account बनाने से पहले packages, terms और refund policy ध्यान से पढ़ें।</p><a class="btn" style="background:#10264d;color:white;margin-top:18px" href="#register">Create Account</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand">AFFI<span>LIO</span></div><small>LEARN • CONNECT • GROW</small></div><small>© AFFILIO. All rights reserved. · Terms · Privacy · Refund Policy</small></div></footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body></html>
