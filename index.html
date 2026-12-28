@@ -60,12 +60,12 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
 <article class="feature"><div class="icon">↗</div><h3>Referral Tracking</h3><p>Referral source और eligible genuine sales की स्थिति स्पष्ट रूप से देखना।</p></article>
 </div></div></section>
 <section class="packages" id="packages"><div class="wrap"><div class="section-head"><h2>Explore Packages</h2><p>नीचे प्रस्तावित package tiers हैं। Features, pricing और terms प्रकाशित करने से पहले Admin द्वारा verify किए जाएँगे।</p></div><div class="package-grid">
-<div class="package"><h3>Basic</h3><div class="price">₹200</div><p>Basic access tier</p><a class="btn" href="#register" data-package="200">View Details</a></div>
-<div class="package"><h3>Starter</h3><div class="price">₹800</div><p>Basic + Level 2 access</p><a class="btn" href="#register" data-package="800">View Details</a></div>
-<div class="package"><h3>Growth</h3><div class="price">₹1,500</div><p>Up to Level 3 access</p><a class="btn" href="#register" data-package="1500">View Details</a></div>
-<div class="package"><h3>Pro</h3><div class="price">₹2,000</div><p>Up to Level 4 access</p><a class="btn" href="#register" data-package="2000">View Details</a></div>
-<div class="package"><h3>Premium</h3><div class="price">₹5,000</div><p>Up to Level 5 access</p><a class="btn" href="#register" data-package="5000">View Details</a></div>
-<div class="package"><h3>Elite</h3><div class="price">₹9,000</div><p>All available training levels</p><a class="btn" href="#register" data-package="9000">View Details</a></div>
+<div class="package"><h3>Basic</h3><div class="price">₹200</div><p>Basic access tier</p><a class="btn" href="#register" data-package="200">Buy Package</a></div>
+<div class="package"><h3>Starter</h3><div class="price">₹800</div><p>Basic + Level 2 access</p><a class="btn" href="#register" data-package="800">Buy Package</a></div>
+<div class="package"><h3>Growth</h3><div class="price">₹1,500</div><p>Up to Level 3 access</p><a class="btn" href="#register" data-package="1500">Buy Package</a></div>
+<div class="package"><h3>Pro</h3><div class="price">₹2,000</div><p>Up to Level 4 access</p><a class="btn" href="#register" data-package="2000">Buy Package</a></div>
+<div class="package"><h3>Premium</h3><div class="price">₹5,000</div><p>Up to Level 5 access</p><a class="btn" href="#register" data-package="5000">Buy Package</a></div>
+<div class="package"><h3>Elite</h3><div class="price">₹9,000</div><p>All available training levels</p><a class="btn" href="#register" data-package="9000">Buy Package</a></div>
 </div></div></section>
 <section id="training"><div class="wrap"><div class="section-head"><h2>Training Center</h2><p>Package-wise learning videos यहाँ उपलब्ध होंगे। Training links Admin द्वारा जोड़े जाएँगे।</p></div><div class="cta"><h2>Learn at Your Own Pace</h2><p>Video lessons और learning resources एक ही जगह।</p><a class="btn btn-gold" href="#register">Get Started</a></div></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><h2>Ready to Explore AFFILIO?</h2><p>Account बनाने से पहले packages, terms और refund policy ध्यान से पढ़ें।</p><a class="btn" style="background:#10264d;color:white;margin-top:18px" href="#register">Create Account</a></div></div></section>
@@ -78,11 +78,13 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
    <div id="planNote" class="selected-plan-note">Direct signup: आप सभी उपलब्ध Packages में से चुन सकते हैं।</div>
    <form id="registerForm">
     <div class="auth-grid"><div class="auth-field"><label for="firstName">First Name</label><input id="firstName" required maxlength="50" autocomplete="given-name"></div><div class="auth-field"><label for="lastName">Last Name</label><input id="lastName" required maxlength="50" autocomplete="family-name"></div></div>
-    <div class="auth-field"><label for="regEmail">Email</label><input id="regEmail" type="email" required autocomplete="email"></div>
+    <div class="auth-grid"><div class="auth-field"><label for="regEmail">Email</label><input id="regEmail" type="email" required autocomplete="email"></div><div class="auth-field"><label for="regPhone">Mobile Number</label><input id="regPhone" type="tel" required minlength="8" maxlength="16" pattern="[0-9+\-\s]{8,16}" placeholder="Mobile number" autocomplete="tel"></div></div>
+    <div class="auth-grid"><div class="auth-field"><label for="emailOtp">6-Digit Email OTP</label><input id="emailOtp" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Enter OTP"></div><div class="auth-field" style="justify-content:end"><button class="auth-submit" type="button" id="sendOtpButton">Send OTP</button><button class="auth-submit" type="button" id="verifyOtpButton" style="margin-top:6px;background:#1677ff">Verify OTP</button></div></div>
+    <div id="otpMessage" class="auth-message" role="status"></div>
     <div class="auth-grid"><div class="auth-field"><label for="regPassword">Password</label><input id="regPassword" type="password" required minlength="6" autocomplete="new-password"></div><div class="auth-field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" type="password" required minlength="6" autocomplete="new-password"></div></div>
     <div class="auth-field"><label for="referralCode">Referral Code</label><input id="referralCode" readonly></div>
-    <div class="auth-field"><label for="packageSelect">Select Package</label><select id="packageSelect" required><option value="200">Basic — ₹200</option><option value="800">Starter — ₹800</option><option value="1500">Growth — ₹1,500</option><option value="2000">Pro — ₹2,000</option><option value="5000">Premium — ₹5,000</option><option value="9000">Elite — ₹9,000</option></select></div>
-    <button class="auth-submit" type="submit" id="registerSubmit">Create Account & Send Verification Email</button>
+    <div class="auth-field"><label for="packageSelect">Select Package</label><select id="packageSelect" required><option value="basic">Basic — ₹200</option><option value="starter">Starter — ₹800</option><option value="growth">Growth — ₹1,500</option><option value="pro">Pro — ₹2,000</option><option value="premium">Premium — ₹5,000</option><option value="elite">Elite — ₹9,000</option></select></div>
+    <button class="auth-submit" type="submit" id="registerSubmit">Continue</button>
    </form><div id="registerMessage" class="auth-message" role="status"></div>
    <div class="auth-switch">पहले से account है? <a href="#login" id="goLogin">Login करें</a></div>
   </div>
@@ -90,7 +92,10 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
    <form id="loginForm"><div class="auth-field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="email"></div><div class="auth-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button class="auth-submit" type="submit" id="loginSubmit">Login</button></form>
    <div id="loginMessage" class="auth-message" role="status"></div><div class="auth-switch"><a href="#" id="resetPassword">Forgot password?</a> · नया account? <a href="#register" id="goRegister">Register करें</a></div>
   </div>
-  <div id="signedInPanel" hidden><h2>Account Status</h2><p id="signedInText"></p><button class="auth-submit" id="logoutButton" type="button">Logout</button><div id="signedInMessage" class="auth-message" role="status"></div></div>
+  <div id="signedInPanel" hidden><h2>Account Status</h2><p id="signedInText"></p>
+   <div class="auth-field"><label for="signedInPackage">Payment Package चुनें</label><select id="signedInPackage"><option value="basic">Basic — ₹200</option><option value="starter">Starter — ₹800</option><option value="growth">Growth — ₹1,500</option><option value="pro">Pro — ₹2,000</option><option value="premium">Premium — ₹5,000</option><option value="elite">Elite — ₹9,000</option></select></div>
+   <button class="auth-submit" id="continuePayment" type="button">Continue to Payment</button>
+   <button class="auth-submit" id="logoutButton" type="button">Logout</button><div id="signedInMessage" class="auth-message" role="status"></div></div>
  </div></div>
 </section>
 
@@ -98,15 +103,28 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
  <div class="wrap"><div class="payment-box">
   <h2>AFFILIO Package Payment</h2>
   <p id="paymentPackage">Selected package payment</p>
-  <p>नीचे दिए गए UPI ID पर सही package amount भेजें।</p>
-  <div class="upi-id" id="upiIdText">sanshikhan@axl</div>
-  <img class="qr-image" id="upiQr" alt="AFFILIO UPI payment QR code">
-  <div class="payment-actions">
-   <button class="auth-submit" type="button" id="copyUpi">Copy UPI ID</button>
-   <a class="auth-submit" id="payWithUpi" href="#" style="display:inline-block;text-decoration:none">Pay with UPI App</a>
-   <button class="auth-submit" type="button" id="backToHome">Back to Home</button>
+  <p>Payment method चुनें। Payment पूरा होने के बाद UTR नंबर डालकर Apply करें।</p>
+  <div class="auth-field" style="text-align:left;max-width:420px;margin:18px auto">
+   <label for="paymentMethod">Select Payment Method</label>
+   <select id="paymentMethod"><option value="" selected disabled>Select payment method</option><option value="upi_app">UPI App — Google Pay / PhonePe / Paytm</option><option value="qr">Scan UPI QR Code</option></select>
   </div>
-  <div class="payment-note">महत्वपूर्ण: UPI payment पूरा करने के बाद बैंक/UPI ऐप में सफल transaction जाँचें। UTR जमा करने और Admin द्वारा बैंक में payment verify करने की सुविधा अभी backend से connect नहीं है। केवल screenshot या UTR से account अपने-आप activate नहीं होगा।</div>
+  <div id="upiMethodPanel">
+   <div class="upi-id" id="upiIdText">sanshikhan@axl</div>
+   <img class="qr-image" id="upiQr" alt="AFFILIO UPI payment QR code">
+   <div class="payment-actions">
+    <button class="auth-submit" type="button" id="copyUpi">Copy UPI ID</button>
+    <a class="auth-submit" id="payWithUpi" href="#" style="display:inline-block;text-decoration:none">Open UPI App / Pay Now</a>
+   </div>
+  </div>
+  <div class="auth-field" style="text-align:left;max-width:500px;margin:20px auto 0">
+   <label for="utrInput">Payment UTR / Transaction Reference</label>
+   <input id="utrInput" type="text" maxlength="40" minlength="6" placeholder="Payment ke baad UTR number yahan dalein">
+   <small style="color:#697891">UPI app में successful payment की details खोलकर UTR / UPI Reference Number copy करें।</small>
+  </div>
+  <button class="auth-submit" type="button" id="applyPayment">Apply — Submit Payment Request</button>
+  <div id="paymentMessage" class="auth-message" role="status"></div>
+  <div class="payment-note">आपका UTR Admin Panel में Payments / UTR के अंदर Pending request के रूप में जाएगा। Admin बैंक/UPI में भुगतान जाँचकर Approve करेगा, तभी नया account Active होगा। केवल UTR डालने से account Active नहीं होगा।</div>
+  <div class="payment-actions" style="margin-top:14px"><button class="auth-submit" type="button" id="backToHome">Back to Home</button></div>
  </div></div>
 </section>
 
@@ -117,7 +135,8 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>doc
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
 const firebaseConfig = {
  apiKey: "AIzaSyBZz4N7bwQZxwPWzmrHx8nMlwDt2YyVmKE",
  authDomain: "affilio-52224.firebaseapp.com",
@@ -127,72 +146,170 @@ const firebaseConfig = {
  appId: "1:216726507917:web:88e03f4477a8586bbc2dc4",
  measurementId: "G-6LF0W05LW4"
 };
-const app=initializeApp(firebaseConfig); const auth=getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 const $=id=>document.getElementById(id);
-const packageValues=['200','800','1500','2000','5000','9000'];
-const packageNames={'200':'Basic — ₹200','800':'Starter — ₹800','1500':'Growth — ₹1,500','2000':'Pro — ₹2,000','5000':'Premium — ₹5,000','9000':'Elite — ₹9,000'};
+const API_URL='https://script.google.com/macros/s/AKfycbxI9OE0kWxrix8an0MmQEyqxr3Uf605l-bMKkhX8LM6reJT4JWkRgcnVR33y9rQmt250A/exec';
+const packageMap={
+ '200':{id:'basic',name:'Basic',price:200},
+ '800':{id:'starter',name:'Starter',price:800},
+ '1500':{id:'growth',name:'Growth',price:1500},
+ '2000':{id:'pro',name:'Pro',price:2000},
+ '5000':{id:'premium',name:'Premium',price:5000},
+ '9000':{id:'elite',name:'Elite',price:9000}
+};
+const packageValues=Object.keys(packageMap);
+const packageSelect=$('packageSelect');
 const params=new URLSearchParams(location.search);
 const incomingRef=params.get('ref')||params.get('referral')||'';
 const incomingPackage=params.get('package')||params.get('plan')||'';
 const validAffiliateLink=Boolean(incomingRef && packageValues.includes(incomingPackage));
-const referralCode=$('referralCode');
-referralCode.value=incomingRef || 'ADMIN';
-const packageSelect=$('packageSelect');
+let selectedPackageId='basic';
+let verificationTicket='';
+let otpVerifiedEmail='';
+let registrationSaved=false;
+const upiAddress='sanshikhan@axl';
+
+function showMessage(id,msg,type='ok'){$(id).textContent=msg;$(id).className='auth-message show '+type;}
+function clearMessage(id){$(id).className='auth-message';$(id).textContent='';}
+function packageForId(id){return Object.values(packageMap).find(p=>p.id===id)||packageMap['200'];}
+function backendError(result){return result?.error||result?.message||'Request complete नहीं हो सका। फिर कोशिश करें।';}
+async function api(action,data={}){
+ const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data})});
+ const result=await response.json();
+ if(!response.ok||result.success===false)throw new Error(backendError(result));
+ return result;
+}
+function setSelectedPackageFromAmount(amount){
+ const pkg=packageMap[String(amount)];
+ if(!pkg)throw new Error('Selected package सही नहीं है।');
+ selectedPackageId=pkg.id;
+ packageSelect.value=pkg.id;
+}
 function applyPackageRules(){
- document.querySelectorAll('[data-package]').forEach(a=>a.addEventListener('click',()=>{if(!validAffiliateLink){packageSelect.value=a.dataset.package;}}));
+ document.querySelectorAll('[data-package]').forEach(a=>a.addEventListener('click',()=>{
+  if(!validAffiliateLink){setSelectedPackageFromAmount(a.dataset.package);}
+ }));
  if(validAffiliateLink){
-  packageSelect.innerHTML=''; const option=document.createElement('option'); option.value=incomingPackage; option.textContent=packageNames[incomingPackage]; packageSelect.appendChild(option); packageSelect.value=incomingPackage; packageSelect.disabled=true;
-  $('planNote').textContent='Affiliate link से चुना गया Package: '+packageNames[incomingPackage]+'. इस लिंक पर केवल यही Package उपलब्ध है.';
-  document.querySelectorAll('.package').forEach(card=>{const price=card.querySelector('.price')?.textContent||'';const amount=price.replace(/[^0-9]/g,'');card.style.display=amount===incomingPackage?'block':'none';});
+  const pkg=packageMap[incomingPackage];
+  packageSelect.innerHTML='';
+  const option=document.createElement('option');option.value=pkg.id;option.textContent=pkg.name+' — ₹'+pkg.price.toLocaleString('en-IN');packageSelect.appendChild(option);
+  packageSelect.value=pkg.id;packageSelect.disabled=true;selectedPackageId=pkg.id;
+  $('planNote').textContent='Affiliate link से चुना गया Package: '+pkg.name+' — ₹'+pkg.price.toLocaleString('en-IN')+'. इस लिंक पर केवल यही Package उपलब्ध है.';
+  document.querySelectorAll('.package').forEach(card=>{const amount=(card.querySelector('.price')?.textContent||'').replace(/[^0-9]/g,'');card.style.display=amount===incomingPackage?'block':'none';});
  }else{
   packageSelect.disabled=false;
   $('planNote').textContent='Direct signup: आप सभी 6 Packages में से चुन सकते हैं।';
+  selectedPackageId=packageMap[packageValues[0]].id;
  }
 }
 applyPackageRules();
-function showMessage(id,msg,type='ok'){const el=$(id);el.textContent=msg;el.className='auth-message show '+type;}
-function clearMessage(id){$(id).className='auth-message';$(id).textContent='';}
-function showAuth(mode){$('paymentArea').classList.remove('active');$('authArea').classList.add('active');$('registerPanel').hidden=mode==='login';$('loginPanel').hidden=mode!=='login';$('signedInPanel').hidden=true;history.replaceState(null,'',mode==='login'?'#login':'#register');$('authArea').scrollIntoView({behavior:'smooth'});}
-function routeHash(){const h=location.hash;if(h==='#login')showAuth('login');else if(h==='#register')showAuth('register');else if(h==='#payment')showPayment();else if(h==='#home'){$('authArea').classList.remove('active');$('paymentArea').classList.remove('active');}}
-let selectedPaymentPackage='200';
-const upiAddress='sanshikhan@axl';
-function showPayment(){
- $('authArea').classList.remove('active');$('paymentArea').classList.add('active');
- const names={'200':'Basic','800':'Starter','1500':'Growth','2000':'Pro','5000':'Premium','9000':'Elite'};
- const amount=Number(selectedPaymentPackage)||200;
- $('paymentPackage').textContent=names[selectedPaymentPackage]+' Package — ₹'+amount.toLocaleString('en-IN');
- const upiLink='upi://pay?pa='+encodeURIComponent(upiAddress)+'&pn='+encodeURIComponent('AFFILIO')+'&am='+amount+'&cu=INR&tn='+encodeURIComponent('AFFILIO '+names[selectedPaymentPackage]+' Package');
- $('payWithUpi').href=upiLink;
- $('upiQr').src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(upiLink);
- history.replaceState(null,'','#payment');$('paymentArea').scrollIntoView({behavior:'smooth'});
+packageSelect.addEventListener('change',()=>{selectedPackageId=packageSelect.value;});
+function showAuth(mode){
+ $('paymentArea').classList.remove('active');$('authArea').classList.add('active');
+ $('registerPanel').hidden=mode==='login';$('loginPanel').hidden=mode!=='login';$('signedInPanel').hidden=true;
+ history.replaceState(null,'',mode==='login'?'#login':'#register');$('authArea').scrollIntoView({behavior:'smooth'});
 }
-$('copyUpi').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(upiAddress);$('copyUpi').textContent='Copied!';}catch(e){$('copyUpi').textContent='Copy not available';}});
-$('backToHome').addEventListener('click',()=>{ $('paymentArea').classList.remove('active');history.replaceState(null,'','#home');window.scrollTo({top:0,behavior:'smooth'});});
+function paymentLink(pkg){return 'upi://pay?pa='+encodeURIComponent(upiAddress)+'&pn='+encodeURIComponent('AFFILIO')+'&am='+pkg.price+'&cu=INR&tn='+encodeURIComponent('AFFILIO '+pkg.name+' Package');}
+function showPayment(){
+ const pkg=packageForId(selectedPackageId);
+ $('authArea').classList.remove('active');$('paymentArea').classList.add('active');
+ $('paymentPackage').textContent=pkg.name+' Package — ₹'+pkg.price.toLocaleString('en-IN');
+ $('upiIdText').textContent=upiAddress;
+ $('payWithUpi').href=paymentLink(pkg);
+ $('upiQr').src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(paymentLink(pkg));
+ $('paymentMethod').value='';$('upiMethodPanel').hidden=true;
+ clearMessage('paymentMessage');history.replaceState(null,'','#payment');$('paymentArea').scrollIntoView({behavior:'smooth'});
+}
+function routeHash(){if(location.hash==='#login')showAuth('login');else if(location.hash==='#register')showAuth('register');else if(location.hash==='#home'){$('authArea').classList.remove('active');$('paymentArea').classList.remove('active');}}
 window.addEventListener('hashchange',routeHash);
 document.querySelectorAll('a[href="#register"]').forEach(a=>a.addEventListener('click',()=>showAuth('register')));
 document.querySelectorAll('a[href="#login"]').forEach(a=>a.addEventListener('click',()=>showAuth('login')));
-$('goLogin').addEventListener('click',e=>{e.preventDefault();showAuth('login')});$('goRegister').addEventListener('click',e=>{e.preventDefault();showAuth('register')});
-$('authClose').addEventListener('click',e=>{e.preventDefault();$('authArea').classList.remove('active');history.replaceState(null,'','#home')});
+$('goLogin').addEventListener('click',e=>{e.preventDefault();showAuth('login');});
+$('goRegister').addEventListener('click',e=>{e.preventDefault();showAuth('register');});
+$('authClose').addEventListener('click',e=>{e.preventDefault();$('authArea').classList.remove('active');history.replaceState(null,'','#home');});
+
+$('regEmail').addEventListener('input',()=>{otpVerifiedEmail='';verificationTicket='';$('emailOtp').value='';clearMessage('otpMessage');});
+$('sendOtpButton').addEventListener('click',async()=>{
+ const email=$('regEmail').value.trim().toLowerCase();clearMessage('otpMessage');
+ if(!email||!$('regEmail').checkValidity()){showMessage('otpMessage','पहले सही Email address भरें।','err');return;}
+ const button=$('sendOtpButton');button.disabled=true;button.textContent='Sending…';
+ try{await api('sendOtp',{email});showMessage('otpMessage','OTP आपके Email पर भेज दिया गया है। Inbox और Spam folder देखें।','ok');}
+ catch(err){showMessage('otpMessage',err.message,'err');}
+ finally{button.disabled=false;button.textContent='Send OTP';}
+});
+$('verifyOtpButton').addEventListener('click',async()=>{
+ const email=$('regEmail').value.trim().toLowerCase(),otp=$('emailOtp').value.trim();clearMessage('otpMessage');
+ if(!email||!$('regEmail').checkValidity()){showMessage('otpMessage','पहले सही Email address भरें।','err');return;}
+ if(!/^\d{6}$/.test(otp)){showMessage('otpMessage','6 अंकों का OTP दर्ज करें।','err');return;}
+ const button=$('verifyOtpButton');button.disabled=true;button.textContent='Verifying…';
+ try{const result=await api('verifyOtp',{email,otp});verificationTicket=result.verificationTicket;otpVerifiedEmail=email;showMessage('otpMessage','Email OTP verify हो गया। अब Continue दबाएँ।','ok');}
+ catch(err){verificationTicket='';otpVerifiedEmail='';showMessage('otpMessage',err.message,'err');}
+ finally{button.disabled=false;button.textContent='Verify OTP';}
+});
+
 $('registerForm').addEventListener('submit',async e=>{
  e.preventDefault();clearMessage('registerMessage');
- const first=$('firstName').value.trim(),last=$('lastName').value.trim(),email=$('regEmail').value.trim(),pass=$('regPassword').value,confirm=$('confirmPassword').value;
- const packageForPayment=packageSelect.value;
- if(pass!==confirm){showMessage('registerMessage','दोनों Password एक जैसे नहीं हैं।','err');return;}
- if(validAffiliateLink && packageSelect.value!==incomingPackage){showMessage('registerMessage','इस Affiliate Link के लिए चुना गया Package बदला नहीं जा सकता।','err');return;}
- $('registerSubmit').disabled=true;$('registerSubmit').textContent='Please wait…';
- try{const cred=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(cred.user,{displayName:first+' '+last});await sendEmailVerification(cred.user);
-  showMessage('registerMessage','Account बन गया है। Verification Email भेजा गया है। Email verify करें। Package/Referral database में सुरक्षित रूप से save नहीं हुए हैं और Admin approval अभी लागू नहीं है। नीचे Payment Page खोल सकते हैं।','ok');
-  selectedPaymentPackage=packageForPayment;
-  if(!$('openPayment')){const b=document.createElement('button');b.id='openPayment';b.type='button';b.className='auth-submit';b.textContent='Continue to Payment';b.addEventListener('click',showPayment);$('registerMessage').after(b);}
-  $('registerForm').reset();referralCode.value=incomingRef||'ADMIN';if(validAffiliateLink)packageSelect.value=incomingPackage;
- }catch(err){showMessage('registerMessage',friendlyError(err),'err');}
- finally{$('registerSubmit').disabled=false;$('registerSubmit').textContent='Create Account & Send Verification Email';}
+ const first=$('firstName').value.trim(),last=$('lastName').value.trim(),email=$('regEmail').value.trim().toLowerCase();
+ const phone=$('regPhone').value.trim(),password=$('regPassword').value,confirm=$('confirmPassword').value;
+ const pkg=packageForId(packageSelect.value);
+ if(!first||!last||!phone){showMessage('registerMessage','सभी जानकारी भरें।','err');return;}
+ if(!/^[0-9+\-\s]{8,16}$/.test(phone)){showMessage('registerMessage','सही Mobile Number डालें।','err');return;}
+ if(otpVerifiedEmail!==email||!verificationTicket){showMessage('registerMessage','पहले इसी Email पर आया OTP Verify करें।','err');return;}
+ if(password.length<6||password!==confirm){showMessage('registerMessage','Password कम से कम 6 अक्षर का हो और दोनों Password एक जैसे हों।','err');return;}
+ if(validAffiliateLink&&pkg.id!==packageMap[incomingPackage].id){showMessage('registerMessage','इस Affiliate Link का Package बदला नहीं जा सकता।','err');return;}
+ const button=$('registerSubmit');button.disabled=true;button.textContent='Please wait…';
+ try{
+  let user;
+  try{const cred=await createUserWithEmailAndPassword(auth,email,password);user=cred.user;await updateProfile(user,{displayName:first+' '+last});}
+  catch(createErr){if(createErr.code!=='auth/email-already-in-use')throw createErr;const cred=await signInWithEmailAndPassword(auth,email,password);user=cred.user;}
+  const idToken=await user.getIdToken(true);
+  if(!registrationSaved){
+   await api('registerUser',{idToken,email,firstName:first,lastName:last,phone,packageId:pkg.id,referralCode:$('referralCode').value.trim()||'ADMIN',verificationTicket});
+   registrationSaved=true;
+  }
+  selectedPackageId=pkg.id;$('signedInPackage').value=pkg.id;verificationTicket='';otpVerifiedEmail='';showPayment();
+ }catch(err){showMessage('registerMessage',err.message||'Registration नहीं हो पाया।','err');}
+ finally{button.disabled=false;button.textContent='Continue';}
 });
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clearMessage('loginMessage');$('loginSubmit').disabled=true;try{const cred=await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);if(!cred.user.emailVerified){showMessage('loginMessage','आपका Email अभी verify नहीं हुआ है। Inbox में verification link खोलें।','err');}else{showMessage('loginMessage','Email verified है। Account approval और protected dashboard अभी अगले चरण में जोड़े जाएँगे।','ok');}}catch(err){showMessage('loginMessage',friendlyError(err),'err');}finally{$('loginSubmit').disabled=false;}});
+
+$('paymentMethod').addEventListener('change',()=>{
+ $('upiMethodPanel').hidden=false;
+ if($('paymentMethod').value==='upi_app'){window.location.href=paymentLink(packageForId(selectedPackageId));}
+ else if($('paymentMethod').value==='qr'){$('upiQr').scrollIntoView({behavior:'smooth',block:'center'});}
+});
+$('copyUpi').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(upiAddress);$('copyUpi').textContent='UPI ID Copied';}catch(e){showMessage('paymentMessage','UPI ID manually copy करें: '+upiAddress,'err');}});
+$('applyPayment').addEventListener('click',async()=>{
+ clearMessage('paymentMessage');
+ const utr=$('utrInput').value.trim();
+ if(utr.length<6||utr.length>40){showMessage('paymentMessage','सही UTR / Transaction Reference डालें।','err');return;}
+ if(!auth.currentUser){showMessage('paymentMessage','पहले Login करें।','err');return;}
+ const button=$('applyPayment');button.disabled=true;button.textContent='Submitting…';
+ try{
+  const idToken=await auth.currentUser.getIdToken(true);
+  const result=await api('submitPayment',{idToken,packageId:selectedPackageId,utr});
+  showMessage('paymentMessage','Payment request Admin को भेज दी गई है। Request ID: '+(result.paymentId||'Submitted')+'. Admin verification के बाद status update होगा।','ok');
+  $('utrInput').value='';
+  $('applyPayment').hidden=true;
+ }catch(err){showMessage('paymentMessage',err.message,'err');}
+ finally{button.disabled=false;button.textContent='Apply — Submit Payment Request';}
+});
+$('backToHome').addEventListener('click',()=>{$('paymentArea').classList.remove('active');history.replaceState(null,'','#home');window.scrollTo({top:0,behavior:'smooth'});});
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMessage('loginMessage');$('loginSubmit').disabled=true;
+ try{const cred=await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);const token=await cred.user.getIdToken(true);showMessage('loginMessage','Login successful. Payment pending है तो नीचे Continue Payment से UTR submit कर सकते हैं।','ok');$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');$('signedInText').textContent='Signed in as '+(cred.user.email||'user')+'. Admin approval मिलने तक dashboard locked रहेगा.';}
+ catch(err){showMessage('loginMessage',friendlyError(err),'err');}
+ finally{$('loginSubmit').disabled=false;}
+});
 $('resetPassword').addEventListener('click',async e=>{e.preventDefault();const email=$('loginEmail').value.trim();if(!email){showMessage('loginMessage','पहले Email भरें, फिर Forgot password दबाएँ।','err');return;}try{await sendPasswordResetEmail(auth,email);showMessage('loginMessage','Password reset email भेज दिया गया है।','ok');}catch(err){showMessage('loginMessage',friendlyError(err),'err');}});
+$('continuePayment').addEventListener('click',()=>{selectedPackageId=$('signedInPackage').value||'basic';showPayment();});
 $('logoutButton').addEventListener('click',()=>signOut(auth));
-onAuthStateChanged(auth,user=>{if(user){$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');$('signedInText').textContent='Signed in as '+(user.email||'user')+'. Email verification: '+(user.emailVerified?'Verified':'Pending')+'. Account approval/dashboard अभी लागू नहीं है।';}else{$('signedInPanel').hidden=true;}});
-function friendlyError(err){const c=err?.code||'';const map={'auth/email-already-in-use':'यह Email पहले से registered है।','auth/invalid-email':'Email address सही नहीं है।','auth/weak-password':'Password कम से कम 6 characters का रखें।','auth/invalid-credential':'Email या Password गलत है।','auth/too-many-requests':'बहुत बार कोशिश हुई है। थोड़ी देर बाद दोबारा करें।','auth/network-request-failed':'Internet connection जाँचें।'};return map[c]||('Error: '+(err?.message||'कृपया दोबारा कोशिश करें।'));}
-if(location.hash==='#login'||location.hash==='#register')routeHash();
+onAuthStateChanged(auth,user=>{
+ if(user){$('signedInText').textContent='Signed in as '+(user.email||'user')+'. Account approval मिलने तक dashboard locked रहेगा.';$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');}
+ else{$('signedInPanel').hidden=true;}
+});
+function friendlyError(err){const c=err?.code||'';const map={'auth/email-already-in-use':'यह Email पहले से registered है। उसी Email और Password से sign in करके आगे बढ़ें।','auth/invalid-email':'Email address सही नहीं है।','auth/weak-password':'Password कम से कम 6 characters का रखें।','auth/invalid-credential':'Email या Password गलत है।','auth/too-many-requests':'बहुत बार कोशिश हुई है। थोड़ी देर बाद दोबारा करें।','auth/network-request-failed':'Internet connection जाँचें।'};return map[c]||(err?.message||'कृपया दोबारा कोशिश करें।');}
+if(location.hash==='#login')showAuth('login');
 </script>
 </body></html>
