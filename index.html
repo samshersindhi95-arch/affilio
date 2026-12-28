@@ -103,7 +103,7 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
  <div class="wrap"><div class="payment-box">
   <h2>AFFILIO Package Payment</h2>
   <p id="paymentPackage">Selected package payment</p>
-  <p>Payment method चुनें। Payment पूरा होने के बाद UTR नंबर डालकर Apply करें।</p>
+  <p>Payment method चुनें। UPI App चुनने के बाद Pay Now दबाएँ। Payment पूरा होने के बाद UTR नंबर डालकर Apply करें।</p>
   <div class="auth-field" style="text-align:left;max-width:420px;margin:18px auto">
    <label for="paymentMethod">Select Payment Method</label>
    <select id="paymentMethod"><option value="" selected disabled>Select payment method</option><option value="upi_app">UPI App — Google Pay / PhonePe / Paytm</option><option value="qr">Scan UPI QR Code</option></select>
@@ -275,7 +275,11 @@ $('registerForm').addEventListener('submit',async e=>{
 
 $('paymentMethod').addEventListener('change',()=>{
  $('upiMethodPanel').hidden=false;
- if($('paymentMethod').value==='upi_app'){window.location.href=paymentLink(packageForId(selectedPackageId));}
+ if($('paymentMethod').value==='upi_app'){
+  // Do not launch UPI automatically on select; let the user tap Pay Now directly.
+  $('payWithUpi').textContent='Open UPI App / Pay Now';
+  $('payWithUpi').href=paymentLink(packageForId(selectedPackageId));
+ }
  else if($('paymentMethod').value==='qr'){$('upiQr').scrollIntoView({behavior:'smooth',block:'center'});}
 });
 $('copyUpi').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(upiAddress);$('copyUpi').textContent='UPI ID Copied';}catch(e){showMessage('paymentMessage','UPI ID manually copy करें: '+upiAddress,'err');}});
