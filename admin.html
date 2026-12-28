@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFFILIO | Admin Panel</title>
+<style>
+:root{--navy:#08152f;--navy2:#10264d;--blue:#1677ff;--cyan:#27d7ee;--gold:#f3c96b;--bg:#f3f6fb;--ink:#17233b;--muted:#68758c;--line:#e3e9f2;--white:#fff;--green:#16865b;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700;background:var(--blue);color:white}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e9f0fb;color:var(--navy)}.danger{background:var(--red)}.success{background:var(--green)}.gold{background:var(--gold);color:#17233b}.small{padding:7px 10px;font-size:12px}.hidden{display:none!important}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header h1{margin:0;font-size:22px;letter-spacing:1px}header p{margin:5px 0 0;color:#b9c9e3;font-size:12px}.brand span{color:var(--cyan)}.wrap{max-width:1400px;margin:22px auto;padding:0 16px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #10264d0a}
+.login{max-width:430px;margin:7vh auto}.login h2{margin-top:0;color:var(--navy)}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6deea;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:75px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.msg{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;background:#eef4ff;color:#23436e;white-space:pre-wrap}.msg.error{background:#fff0f1;color:#9e2634}.msg.ok{background:#eaf8f1;color:#176b4c}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.nav button{background:#e5ebf5;color:#33435d}.nav button.active{background:var(--navy2);color:white}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;color:var(--navy);margin-top:7px;overflow-wrap:anywhere}
+.section{display:none}.section.active{display:block}.section h2{margin:0 0 14px;font-size:19px;color:var(--navy)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f4f7fc;color:#465570;position:sticky;top:0}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf1f7;font-size:11px;font-weight:700}.pill.pending{background:#fff3d8;color:#805b00}.pill.approved,.pill.paid{background:#e4f6ed;color:#126b48}.pill.rejected{background:#ffeaec;color:#a42c39}.actions{display:flex;gap:6px;flex-wrap:wrap}.detail{white-space:pre-wrap;overflow-wrap:anywhere;max-width:340px;background:#f6f8fc;padding:8px;border-radius:7px;font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.formbox{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.formbox h3{margin:0 0 8px;font-size:15px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:#8792a5;font-size:11px;padding:25px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.wrap{padding:0 10px}.panel{padding:14px}header{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><h1>AFFILIO <span>ADMIN</span></h1><p>LEARN • CONNECT • GROW</p></div><div id="adminIdentity" class="hint"></div><button id="logoutBtn" class="secondary hidden">Logout</button></header>
+<div class="wrap">
+  <section id="loginPanel" class="panel login">
+    <h2>Admin Login</h2><p class="hint">केवल अधिकृत Admin account से लॉगिन करें।</p>
+    <label>Email</label><input id="loginEmail" type="email" value="samshersindhi95@gmail.com" autocomplete="username">
+    <label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
+    <button id="loginBtn" style="width:100%;margin-top:16px">Login to Admin Panel</button>
+    <div id="loginMsg" class="msg hidden"></div>
+  </section>
+
+  <main id="appPanel" class="hidden">
+    <div class="stats">
+      <div class="stat"><small>Total Users</small><strong id="sUsers">0</strong></div>
+      <div class="stat"><small>Pending Payments</small><strong id="sPayments">0</strong></div>
+      <div class="stat"><small>Pending Withdrawals</small><strong id="sWithdrawals">0</strong></div>
+      <div class="stat"><small>Approved Users</small><strong id="sApproved">0</strong></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="active" data-tab="payments">Payments / UTR</button>
+      <button data-tab="withdrawals">Withdrawals</button>
+      <button data-tab="users">Users</button>
+      <button data-tab="referrals">Referrals</button>
+      <button data-tab="wallets">Wallets</button>
+      <button data-tab="transactions">Transactions</button>
+      <button data-tab="videos">Videos</button>
+      <button data-tab="leaderboard">Leaderboard</button>
+      <button data-tab="packages">Packages</button>
+    </nav>
+    <section id="tab-payments" class="section active panel"><div class="topline"><h2>Payment Verification</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><div id="paymentsTable"></div></section>
+    <section id="tab-withdrawals" class="section panel"><div class="topline"><h2>Withdrawal Requests & Bank Details</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">नीचे accountDetails में User द्वारा भेजी गई पूरी बैंक / UPI जानकारी दिखाई देगी। इस Backend में यह विवरण एक text field के रूप में सेव होता है।</p><div id="withdrawalsTable"></div></section>
+    <section id="tab-users" class="section panel"><div class="topline"><h2>Users</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><div id="usersTable"></div></section>
+    <section id="tab-referrals" class="section panel"><h2>Referral Records</h2><div id="referralsTable"></div></section>
+    <section id="tab-wallets" class="section panel"><h2>Wallets</h2><div class="formbox"><h3>Admin Wallet Credit</h3><div class="grid2"><div><label>User UID</label><input id="creditUid" placeholder="Paste User UID"></div><div><label>Amount (₹)</label><input id="creditAmount" type="number" min="1" placeholder="Amount"></div></div><label>Description</label><input id="creditDescription" value="Admin wallet credit"><button id="creditBtn" style="margin-top:12px">Credit Wallet</button></div><div id="walletsTable"></div></section>
+    <section id="tab-transactions" class="section panel"><h2>Transactions</h2><div id="transactionsTable"></div></section>
+    <section id="tab-videos" class="section panel"><h2>Training Videos</h2><div class="formbox"><h3>Add / Edit Video</h3><input id="videoId" type="hidden"><div class="grid2"><div><label>Title</label><input id="videoTitle" placeholder="Video title"></div><div><label>Video URL (HTTPS)</label><input id="videoUrl" placeholder="https://..."></div></div><label>Description</label><textarea id="videoDescription"></textarea><div class="grid2"><div><label>Minimum Package Rank</label><select id="videoRank"><option value="1">1 - Basic</option><option value="2">2 - Starter</option><option value="3">3 - Growth</option><option value="4">4 - Pro</option><option value="5">5 - Premium</option><option value="6">6 - Elite</option></select></div><div><label>Active</label><select id="videoActive"><option value="true">Active</option><option value="false">Inactive</option></select></div></div><button id="saveVideoBtn" style="margin-top:12px">Save Video</button><button id="clearVideoBtn" class="secondary" style="margin-top:12px">Clear</button></div><div id="videosTable"></div></section>
+    <section id="tab-leaderboard" class="section panel"><h2>Today's Top Earners</h2><div id="leaderboardTable"></div></section>
+    <section id="tab-packages" class="section panel"><h2>Packages</h2><div id="packagesTable"></div></section>
+    <div id="globalMsg" class="msg hidden"></div>
+  </main>
+</div>
+<footer>AFFILIO Admin • Secure access only</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBZz4N7bwQZxwPWzmrHx8nMlwDt2YyVmKE",
+  authDomain: "affilio-52224.firebaseapp.com",
+  projectId: "affilio-52224",
+  storageBucket: "affilio-52224.firebasestorage.app",
+  messagingSenderId: "216726507917",
+  appId: "1:216726507917:web:88e03f4477a8586bbc2dc4",
+  measurementId: "G-6LF0W05LW4"
+};
+// Apps Script > Deploy > Manage deployments से Web App का /exec URL यहाँ डालें।
+const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const ADMIN_EMAIL = "samshersindhi95@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+let currentData = null;
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date = v => v ? esc(new Date(v).toLocaleString("en-IN")) : "—";
+const statusPill = s => `<span class="pill ${String(s).toLowerCase()}">${esc(s || "—")}</span>`;
+function showMsg(el, text, type="") { el.textContent=text; el.className="msg "+type; el.classList.remove("hidden"); }
+function hideMsg(el){el.classList.add("hidden");}
+async function api(action, extra={}) {
+  if (!API_URL.startsWith("https://script.google.com/") || API_URL.includes("PASTE_")) throw new Error("पहले admin.html में अपना Apps Script Web App /exec URL डालें।");
+  const user = auth.currentUser;
+  if (!user) throw new Error("Admin login required.");
+  const idToken = await user.getIdToken(true);
+  const res = await fetch(API_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,idToken,...extra})});
+  const data = await res.json();
+  if (!data.success) throw new Error(data.error || "Request failed.");
+  return data;
+}
+function table(target, headers, rows) {
+  if (!rows.length) { $(target).innerHTML='<div class="empty">कोई रिकॉर्ड उपलब्ध नहीं है।</div>'; return; }
+  $(target).innerHTML=`<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+function render() {
+  const d=currentData; if(!d)return;
+  $("sUsers").textContent=d.users.length;
+  $("sPayments").textContent=d.payments.filter(x=>x.status==="PENDING").length;
+  $("sWithdrawals").textContent=d.withdrawals.filter(x=>x.status==="PENDING").length;
+  $("sApproved").textContent=d.users.filter(x=>x.status==="APPROVED").length;
+
+  table("paymentsTable",["Date","Customer","Package","Amount","UTR / Reference","Status","Action"],d.payments.map(p=>`<tr><td>${date(p.submittedAt)}</td><td>${esc(p.customerName)}<br><span class="muted">${esc(p.email)}</span></td><td>${esc(p.packageName)}</td><td>${money(p.amount)}</td><td><b>${esc(p.utr)}</b></td><td>${statusPill(p.status)}</td><td>${p.status==="PENDING"?`<div class="actions"><button class="success small" data-act="approvePay" data-id="${esc(p.paymentId)}">Approve</button><button class="danger small" data-act="rejectPay" data-id="${esc(p.paymentId)}">Reject</button></div>`:"—"}</td></tr>`));
+  table("withdrawalsTable",["Requested","User","Amount","Method","Complete Bank / UPI Details","Status","Admin Action"],d.withdrawals.map(w=>`<tr><td>${date(w.requestedAt)}</td><td>${esc(w.email)}<br><span class="muted">${esc(w.uid)}</span></td><td>${money(w.amount)}</td><td>${esc(w.method)}</td><td><div class="detail">${esc(w.accountDetails)}</div></td><td>${statusPill(w.status)}</td><td>${w.status==="PENDING"?`<div class="actions"><button class="success small" data-act="paidWd" data-id="${esc(w.withdrawalId)}">Mark Paid</button><button class="danger small" data-act="rejectWd" data-id="${esc(w.withdrawalId)}">Reject</button></div>`: `<span class="muted">${esc(w.transferReference||w.adminNote||"—")}</span>`}</td></tr>`));
+  table("usersTable",["Name","Email","Phone","UID","Referral Code","Referred By","Package","Status","Created"],d.users.map(u=>`<tr><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.uid)}</td><td>${esc(u.referralCode)}</td><td>${esc(u.referredBy||"Admin / Direct")}</td><td>${esc(u.selectedPackage)} (${money(u.packagePrice)})</td><td>${statusPill(u.status)}</td><td>${date(u.createdAt)}</td></tr>`));
+  table("referralsTable",["Date","Referral Code","Referrer UID","Referred Email","Status","Commission"],d.referrals.map(r=>`<tr><td>${date(r.createdAt)}</td><td>${esc(r.referrerCode)}</td><td>${esc(r.referrerUid)}</td><td>${esc(r.referredEmail)}</td><td>${statusPill(r.status)}</td><td>${money(r.commission)}</td></tr>`));
+  table("walletsTable",["UID","Available","Held","Total Earned","Total Withdrawn","Updated"],d.wallets.map(w=>`<tr><td>${esc(w.uid)}</td><td>${money(w.availableBalance)}</td><td>${money(w.heldBalance)}</td><td>${money(w.totalEarned)}</td><td>${money(w.totalWithdrawn)}</td><td>${date(w.updatedAt)}</td></tr>`));
+  table("transactionsTable",["Date","UID","Type","Amount","Description","Reference","Status"],d.transactions.map(t=>`<tr><td>${date(t.createdAt)}</td><td>${esc(t.uid)}</td><td>${esc(t.type)}</td><td>${money(t.amount)}</td><td>${esc(t.description)}</td><td>${esc(t.referenceId)}</td><td>${statusPill(t.status)}</td></tr>`));
+  table("videosTable",["Title","Description","URL","Minimum Rank","Status","Actions"],d.videos.map(v=>`<tr><td>${esc(v.title)}</td><td>${esc(v.description)}</td><td><a href="${esc(v.videoUrl)}" target="_blank" rel="noopener">Open video</a></td><td>${esc(v.minimumPackageRank)}</td><td>${statusPill(String(v.active))}</td><td><div class="actions"><button class="secondary small" data-act="editVideo" data-id="${esc(v.videoId)}">Edit</button><button class="danger small" data-act="deleteVideo" data-id="${esc(v.videoId)}">Delete</button></div></td></tr>`));
+  table("leaderboardTable",["Rank","User","Today's Earnings"],d.leaderboard.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.name)}</td><td>${money(u.earningsToday)}</td></tr>`));
+  table("packagesTable",["Package ID","Name","Price","Rank","Active"],d.packages.map(p=>`<tr><td>${esc(p.packageId)}</td><td>${esc(p.packageName)}</td><td>${money(p.price)}</td><td>${esc(p.rank)}</td><td>${esc(p.active)}</td></tr>`));
+}
+async function refreshData() {
+  try { showMsg($("globalMsg"),"डेटा लोड हो रहा है…"); currentData=await api("adminGetData"); render(); showMsg($("globalMsg"),"डेटा अपडेट हो गया।","ok"); }
+  catch(e){showMsg($("globalMsg"),e.message,"error");}
+}
+$("loginBtn").addEventListener("click",async()=>{
+  hideMsg($("loginMsg"));
+  const email=$("loginEmail").value.trim().toLowerCase(), password=$("loginPassword").value;
+  if(email!==ADMIN_EMAIL){showMsg($("loginMsg"),"यह Admin Email अधिकृत नहीं है।","error");return;}
+  $("loginBtn").disabled=true;
+  try{await signInWithEmailAndPassword(auth,email,password);}
+  catch(e){showMsg($("loginMsg"),e.message,"error");}
+  finally{$("loginBtn").disabled=false;}
+});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{
+  if(user && user.email.toLowerCase()===ADMIN_EMAIL){
+    $("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("adminIdentity").textContent=user.email;
+    await refreshData();
+  }else{
+    if(user) await signOut(auth);
+    $("loginPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("adminIdentity").textContent="";
+  }
+});
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));});
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-act]");if(!b)return;
+ const act=b.dataset.act,id=b.dataset.id;
+ try{
+  b.disabled=true;
+  if(act==="approvePay"||act==="rejectPay"){
+    const note=prompt("Admin note (optional):","")||"";
+    if(act==="rejectPay"&&!confirm("क्या इस payment को Reject करना है?"))return;
+    await api(act==="approvePay"?"adminApprovePayment":"adminRejectPayment",{paymentId:id,adminNote:note});
+  }else if(act==="rejectWd"){
+    if(!confirm("Withdrawal reject करके wallet balance वापस करना है?"))return;
+    const note=prompt("Reject reason:","")||"";
+    await api("adminRejectWithdrawal",{withdrawalId:id,adminNote:note});
+  }else if(act==="paidWd"){
+    const ref=prompt("Actual bank / UPI transfer reference डालें:");
+    if(!ref)return;
+    await api("adminMarkWithdrawalPaid",{withdrawalId:id,transferReference:ref,adminNote:"Manually transferred by admin"});
+  }else if(act==="deleteVideo"){
+    if(!confirm("यह video delete करना है?"))return;
+    await api("adminDeleteVideo",{videoId:id});
+  }else if(act==="editVideo"){
+    const v=currentData.videos.find(x=>x.videoId===id);if(!v)return;
+    $("videoId").value=v.videoId;$("videoTitle").value=v.title;$("videoUrl").value=v.videoUrl;$("videoDescription").value=v.description;$("videoRank").value=v.minimumPackageRank;$("videoActive").value=String(v.active);
+    document.querySelector('[data-tab="videos"]').click();window.scrollTo({top:0,behavior:"smooth"});
+  }
+  await refreshData();
+ }catch(err){showMsg($("globalMsg"),err.message,"error");}
+ finally{b.disabled=false;}
+});
+$("creditBtn").addEventListener("click",async()=>{
+ try{await api("adminCreditWallet",{uid:$("creditUid").value.trim(),amount:Number($("creditAmount").value),description:$("creditDescription").value.trim()});$("creditUid").value="";$("creditAmount").value="";await refreshData();}
+ catch(e){showMsg($("globalMsg"),e.message,"error");}
+});
+$("saveVideoBtn").addEventListener("click",async()=>{
+ try{
+  await api("adminSaveVideo",{videoId:$("videoId").value,title:$("videoTitle").value.trim(),videoUrl:$("videoUrl").value.trim(),description:$("videoDescription").value,minimumPackageRank:Number($("videoRank").value),active:$("videoActive").value==="true"});
+  clearVideo();await refreshData();
+ }catch(e){showMsg($("globalMsg"),e.message,"error");}
+});
+function clearVideo(){$("videoId").value="";$("videoTitle").value="";$("videoUrl").value="";$("videoDescription").value="";$("videoRank").value="1";$("videoActive").value="true";}
+$("clearVideoBtn").addEventListener("click",clearVideo);
+window.refreshData=refreshData;
+</script>
+</body>
+</html>
