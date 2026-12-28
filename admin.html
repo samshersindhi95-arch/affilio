@@ -11,8 +11,8 @@ header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;pa
 .panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #10264d0a}
 .login{max-width:430px;margin:7vh auto}.login h2{margin-top:0;color:var(--navy)}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6deea;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:75px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5}.msg{padding:10px 12px;border-radius:8px;margin:12px 0;font-size:13px;background:#eef4ff;color:#23436e;white-space:pre-wrap}.msg.error{background:#fff0f1;color:#9e2634}.msg.ok{background:#eaf8f1;color:#176b4c}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.nav button{background:#e5ebf5;color:#33435d}.nav button.active{background:var(--navy2);color:white}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;color:var(--navy);margin-top:7px;overflow-wrap:anywhere}
-.section{display:none}.section.active{display:block}.section h2{margin:0 0 14px;font-size:19px;color:var(--navy)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f4f7fc;color:#465570;position:sticky;top:0}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf1f7;font-size:11px;font-weight:700}.pill.pending{background:#fff3d8;color:#805b00}.pill.approved,.pill.paid{background:#e4f6ed;color:#126b48}.pill.rejected{background:#ffeaec;color:#a42c39}.actions{display:flex;gap:6px;flex-wrap:wrap}.detail{white-space:pre-wrap;overflow-wrap:anywhere;max-width:340px;background:#f6f8fc;padding:8px;border-radius:7px;font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.formbox{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.formbox h3{margin:0 0 8px;font-size:15px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:#8792a5;font-size:11px;padding:25px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.wrap{padding:0 10px}.panel{padding:14px}header{padding:15px}}
+.section{display:none}.section.active{display:block}.section h2{margin:0 0 14px;font-size:19px;color:var(--navy)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f4f7fc;color:#465570;position:sticky;top:0}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf1f7;font-size:11px;font-weight:700}.pill.pending{background:#fff3d8;color:#805b00}.pill.approved,.pill.paid{background:#e4f6ed;color:#126b48}.pill.rejected{background:#ffeaec;color:#a42c39}.actions{display:flex;gap:6px;flex-wrap:wrap}.modal-backdrop{position:fixed;inset:0;background:#061126b8;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}.modal-backdrop.open{display:flex}.modal{width:min(1100px,100%);background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 70px #0005;margin:auto}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;padding-bottom:12px;border-bottom:1px solid var(--line);z-index:2}.modal-head h2{margin:0;color:var(--navy)}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.detail-card{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.detail-card small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.detail-card b{overflow-wrap:anywhere;font-size:13px}.detail-section{margin-top:18px}.detail-section h3{font-size:15px;color:var(--navy);margin:0 0 9px}.detail-section .table-wrap{max-height:300px;overflow:auto}.detail{white-space:pre-wrap;overflow-wrap:anywhere;max-width:340px;background:#f6f8fc;padding:8px;border-radius:7px;font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.formbox{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.formbox h3{margin:0 0 8px;font-size:15px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:#8792a5;font-size:11px;padding:25px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.detail-grid{grid-template-columns:1fr 1fr}.wrap{padding:0 10px}.panel{padding:14px}header{padding:15px}.modal-backdrop{padding:8px}.modal{padding:13px}}
 </style>
 </head>
 <body>
@@ -55,6 +55,12 @@ header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;pa
     <section id="tab-packages" class="section panel"><h2>Packages</h2><div id="packagesTable"></div></section>
     <div id="globalMsg" class="msg hidden"></div>
   </main>
+</div>
+<div id="userModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+  <div class="modal">
+    <div class="modal-head"><div><h2 id="userModalTitle">User Full Account</h2><div class="hint" id="userModalSub"></div></div><button class="secondary" id="closeUserModal">Close ✕</button></div>
+    <div id="userModalContent"></div>
+  </div>
 </div>
 <footer>AFFILIO Admin • Secure access only</footer>
 <script type="module">
@@ -106,7 +112,7 @@ function render() {
 
   table("paymentsTable",["Date","Customer","Package","Amount","UTR / Reference","Status","Action"],d.payments.map(p=>`<tr><td>${date(p.submittedAt)}</td><td>${esc(p.customerName)}<br><span class="muted">${esc(p.email)}</span></td><td>${esc(p.packageName)}</td><td>${money(p.amount)}</td><td><b>${esc(p.utr)}</b></td><td>${statusPill(p.status)}</td><td>${p.status==="PENDING"?`<div class="actions"><button class="success small" data-act="approvePay" data-id="${esc(p.paymentId)}">Approve</button><button class="danger small" data-act="rejectPay" data-id="${esc(p.paymentId)}">Reject</button></div>`:"—"}</td></tr>`));
   table("withdrawalsTable",["Requested","User","Amount","Method","Complete Bank / UPI Details","Status","Admin Action"],d.withdrawals.map(w=>`<tr><td>${date(w.requestedAt)}</td><td>${esc(w.email)}<br><span class="muted">${esc(w.uid)}</span></td><td>${money(w.amount)}</td><td>${esc(w.method)}</td><td><div class="detail">${esc(w.accountDetails)}</div></td><td>${statusPill(w.status)}</td><td>${w.status==="PENDING"?`<div class="actions"><button class="success small" data-act="paidWd" data-id="${esc(w.withdrawalId)}">Mark Paid</button><button class="danger small" data-act="rejectWd" data-id="${esc(w.withdrawalId)}">Reject</button></div>`: `<span class="muted">${esc(w.transferReference||w.adminNote||"—")}</span>`}</td></tr>`));
-  table("usersTable",["Name","Email","Phone","UID","Referral Code","Referred By","Package","Status","Created"],d.users.map(u=>`<tr><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.uid)}</td><td>${esc(u.referralCode)}</td><td>${esc(u.referredBy||"Admin / Direct")}</td><td>${esc(u.selectedPackage)} (${money(u.packagePrice)})</td><td>${statusPill(u.status)}</td><td>${date(u.createdAt)}</td></tr>`));
+  table("usersTable",["Name","Email","Phone","Referral Code","Package","Status","Created","Full Account"],d.users.map(u=>`<tr><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.referralCode)}</td><td>${esc(u.selectedPackage)} (${money(u.packagePrice)})</td><td>${statusPill(u.status)}</td><td>${date(u.createdAt)}</td><td><button class="small" data-act="viewUser" data-id="${esc(u.uid)}">View Full Account</button></td></tr>`));
   table("referralsTable",["Date","Referral Code","Referrer UID","Referred Email","Status","Commission"],d.referrals.map(r=>`<tr><td>${date(r.createdAt)}</td><td>${esc(r.referrerCode)}</td><td>${esc(r.referrerUid)}</td><td>${esc(r.referredEmail)}</td><td>${statusPill(r.status)}</td><td>${money(r.commission)}</td></tr>`));
   table("walletsTable",["UID","Available","Held","Total Earned","Total Withdrawn","Updated"],d.wallets.map(w=>`<tr><td>${esc(w.uid)}</td><td>${money(w.availableBalance)}</td><td>${money(w.heldBalance)}</td><td>${money(w.totalEarned)}</td><td>${money(w.totalWithdrawn)}</td><td>${date(w.updatedAt)}</td></tr>`));
   table("transactionsTable",["Date","UID","Type","Amount","Description","Reference","Status"],d.transactions.map(t=>`<tr><td>${date(t.createdAt)}</td><td>${esc(t.uid)}</td><td>${esc(t.type)}</td><td>${money(t.amount)}</td><td>${esc(t.description)}</td><td>${esc(t.referenceId)}</td><td>${statusPill(t.status)}</td></tr>`));
@@ -114,6 +120,40 @@ function render() {
   table("leaderboardTable",["Rank","User","Today's Earnings"],d.leaderboard.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u.name)}</td><td>${money(u.earningsToday)}</td></tr>`));
   table("packagesTable",["Package ID","Name","Price","Rank","Active"],d.packages.map(p=>`<tr><td>${esc(p.packageId)}</td><td>${esc(p.packageName)}</td><td>${money(p.price)}</td><td>${esc(p.rank)}</td><td>${esc(p.active)}</td></tr>`));
 }
+function detailCard(label,value){return `<div class="detail-card"><small>${esc(label)}</small><b>${value===null||value===undefined||value===""?"—":esc(value)}</b></div>`;}
+function detailTable(headers,rows){if(!rows.length)return '<div class="empty">कोई रिकॉर्ड उपलब्ध नहीं है।</div>';return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;}
+function showUserDetails(uid){
+ const d=currentData||{};const u=(d.users||[]).find(x=>String(x.uid)===String(uid));if(!u)return;
+ const payments=(d.payments||[]).filter(x=>x.uid===uid);
+ const referrals=(d.referrals||[]).filter(x=>x.referrerUid===uid||x.referredUid===uid);
+ const wallet=(d.wallets||[]).find(x=>x.uid===uid)||{};
+ const tx=(d.transactions||[]).filter(x=>x.uid===uid);
+ const wd=(d.withdrawals||[]).filter(x=>x.uid===uid);
+ const pkg=(d.packages||[]).find(x=>x.packageId===u.selectedPackage)||{};
+ const unlocked=String(u.unlockedPackages||"").split(",").filter(Boolean);
+ const content=$("userModalContent");
+ content.innerHTML=`
+ <div class="detail-grid">
+ ${detailCard("Full Name",`${u.firstName||""} ${u.lastName||""}`)}${detailCard("Email",u.email)}${detailCard("Phone",u.phone)}
+ ${detailCard("Firebase UID",u.uid)}${detailCard("Account Status",u.status)}${detailCard("Registration Date",date(u.createdAt))}
+ ${detailCard("Approved Date",date(u.approvedAt))}${detailCard("Referral Code",u.referralCode)}${detailCard("Referred By",u.referredBy||"Admin / Direct")}
+ ${detailCard("Current Package",pkg.packageName||u.selectedPackage)}${detailCard("Package Price",money(u.packagePrice))}${detailCard("Unlocked Packages",unlocked.join(", ")||"Not recorded")}
+ ${detailCard("Available Wallet",money(wallet.availableBalance))}${detailCard("Held Wallet",money(wallet.heldBalance))}${detailCard("Total Earned",money(wallet.totalEarned))}
+ ${detailCard("Total Withdrawn",money(wallet.totalWithdrawn))}${detailCard("Wallet Updated",date(wallet.updatedAt))}${detailCard("Payments Count",payments.length)}
+ </div>
+ <div class="detail-section"><h3>Payment History & UTR (${payments.length})</h3>${detailTable(["Date","Package","Amount","UPI ID","UTR","Status","Admin Note"],payments.map(x=>`<tr><td>${date(x.submittedAt)}</td><td>${esc(x.packageName)}</td><td>${money(x.amount)}</td><td>${esc(x.upiId)}</td><td><b>${esc(x.utr)}</b></td><td>${statusPill(x.status)}</td><td>${esc(x.adminNote)}</td></tr>`))}</div>
+ <div class="detail-section"><h3>Referral Records (${referrals.length})</h3>${detailTable(["Date","Role","Referral Code","Other User","Status","Commission"],referrals.map(x=>`<tr><td>${date(x.createdAt)}</td><td>${x.referrerUid===uid?"Referrer":"Referred User"}</td><td>${esc(x.referrerCode)}</td><td>${esc(x.referrerUid===uid?x.referredEmail:x.referrerUid)}</td><td>${statusPill(x.status)}</td><td>${money(x.commission)}</td></tr>`))}</div>
+ <div class="detail-section"><h3>Wallet Transactions (${tx.length})</h3>${detailTable(["Date","Type","Amount","Description","Reference","Status"],tx.map(x=>`<tr><td>${date(x.createdAt)}</td><td>${esc(x.type)}</td><td>${money(x.amount)}</td><td>${esc(x.description)}</td><td>${esc(x.referenceId)}</td><td>${statusPill(x.status)}</td></tr>`))}</div>
+ <div class="detail-section"><h3>Withdrawal History & Bank / UPI Details (${wd.length})</h3>${detailTable(["Request Date","Amount","Method","Bank / UPI Details","Status","Transfer Ref","Admin Note"],wd.map(x=>`<tr><td>${date(x.requestedAt)}</td><td>${money(x.amount)}</td><td>${esc(x.method)}</td><td><div class="detail">${esc(x.accountDetails)}</div></td><td>${statusPill(x.status)}</td><td>${esc(x.transferReference)}</td><td>${esc(x.adminNote)}</td></tr>`))}</div>
+ <p class="hint">यह विवरण अभी उपलब्ध AFFILIO Google Sheet रिकॉर्ड से दिखाया जा रहा है। जो जानकारी User ने जमा नहीं की या Backend में सेव नहीं है, वह यहाँ दिखाई नहीं देगी।</p>`;
+ $("userModalTitle").textContent=`${u.firstName||""} ${u.lastName||""} — Full Account`;
+ $("userModalSub").textContent=u.email||u.uid;
+ $("userModal").classList.add("open");
+}
+function closeUserDetails(){$("userModal").classList.remove("open");}
+$("closeUserModal").addEventListener("click",closeUserDetails);
+$("userModal").addEventListener("click",e=>{if(e.target.id==="userModal")closeUserDetails();});
+
 async function refreshData() {
   try { showMsg($("globalMsg"),"डेटा लोड हो रहा है…"); currentData=await api("adminGetData"); render(); showMsg($("globalMsg"),"डेटा अपडेट हो गया।","ok"); }
   catch(e){showMsg($("globalMsg"),e.message,"error");}
@@ -143,7 +183,10 @@ document.addEventListener("click",async e=>{
  const act=b.dataset.act,id=b.dataset.id;
  try{
   b.disabled=true;
-  if(act==="approvePay"||act==="rejectPay"){
+  if(act==="viewUser"){
+    showUserDetails(id);
+    return;
+  }else if(act==="approvePay"||act==="rejectPay"){
     const note=prompt("Admin note (optional):","")||"";
     if(act==="rejectPay"&&!confirm("क्या इस payment को Reject करना है?"))return;
     await api(act==="approvePay"?"adminApprovePayment":"adminRejectPayment",{paymentId:id,adminNote:note});
