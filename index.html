@@ -39,6 +39,10 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
 
 .auth-area{display:none;background:#f5f8ff;padding:55px 0}.payment-area{display:none;background:#f5f8ff;padding:55px 0}.payment-area.active{display:block}.payment-box{max-width:680px;margin:auto;background:#fff;border:1px solid #e4eaf5;border-radius:18px;padding:28px;text-align:center;box-shadow:0 12px 35px #10264d12}.payment-box h2{color:#10264d}.payment-box p{color:#697891;line-height:1.6}.upi-id{font-size:20px;font-weight:800;color:#10264d;background:#edf6ff;padding:14px;border-radius:10px;word-break:break-all}.qr-image{width:220px;height:220px;max-width:100%;object-fit:contain;border:1px solid #e4eaf5;border-radius:12px;padding:8px;margin:14px auto}.payment-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.payment-note{font-size:13px;background:#fff8e6;border:1px solid #f3d994;padding:12px;border-radius:10px;color:#70551b;margin-top:18px}.auth-area.active{display:block}.auth-card{max-width:620px;margin:auto;background:#fff;border:1px solid #e4eaf5;border-radius:18px;padding:28px;box-shadow:0 12px 35px #10264d12}.auth-card h2{color:#10264d;margin:0 0 8px}.auth-card>p{color:#697891;line-height:1.55}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.auth-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.auth-field label{font-size:13px;font-weight:700;color:#243654}.auth-field input,.auth-field select{width:100%;padding:13px;border:1px solid #cfd9e9;border-radius:9px;font:inherit;background:#fff;color:#14213b}.auth-submit{border:0;cursor:pointer;background:#10264d;color:white;padding:13px 20px;border-radius:10px;font-weight:700;margin-top:10px}.auth-message{margin-top:14px;padding:12px;border-radius:9px;display:none;line-height:1.5;font-size:14px}.auth-message.show{display:block}.auth-message.ok{background:#e8f8ef;color:#126438}.auth-message.err{background:#fff0f0;color:#9b2020}.auth-switch{margin-top:15px;font-size:14px;color:#52627a}.auth-switch a{color:#1677ff;font-weight:700}.selected-plan-note{background:#edf6ff;border:1px solid #cfe5ff;padding:11px;border-radius:9px;color:#174a7e;font-size:14px;margin:12px 0}.auth-close{float:right;color:#1677ff;font-size:14px;font-weight:700}
 @media(max-width:560px){.auth-grid{grid-template-columns:1fr}.auth-card{padding:20px}}
+
+.dashboard-area{display:none;background:#f5f8ff;padding:42px 0}.dashboard-area.active{display:block}.dash-card{background:#fff;border:1px solid #e3eaf5;border-radius:16px;padding:20px;box-shadow:0 8px 25px #10264d08;margin-bottom:16px}.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.dash-stat{background:#f1f6ff;border-radius:12px;padding:16px}.dash-stat strong{display:block;font-size:24px;color:#1677ff;margin-top:7px}.dash-table{width:100%;border-collapse:collapse;font-size:13px}.dash-table th,.dash-table td{padding:10px;border-bottom:1px solid #e8edf5;text-align:left;vertical-align:top}.dash-table th{color:#52627b}.dash-package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dash-package{border:1px solid #e2e9f4;border-radius:12px;padding:15px}.dash-package button,.dash-action{border:0;border-radius:9px;padding:10px 13px;background:#10264d;color:#fff;font-weight:700;cursor:pointer}.dash-package button:disabled{background:#9aa7bb;cursor:not-allowed}.dash-link{display:block;overflow-wrap:anywhere;background:#f3f6fb;padding:9px;border-radius:8px;margin:7px 0;font-size:12px}.dash-muted{color:#697891;font-size:13px}.dash-status{padding:12px;border-radius:10px;background:#fff5dc;color:#795400;margin:12px 0}.dash-video{padding:12px;border:1px solid #e5ebf5;border-radius:10px;margin:8px 0}.dash-video a{color:#1677ff;font-weight:700}.dash-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dash-form input,.dash-form select{width:100%;padding:11px;border:1px solid #d7e0ee;border-radius:9px}.dash-form button{grid-column:1/-1}
+@media(max-width:700px){.dash-grid,.dash-package-grid{grid-template-columns:1fr 1fr}.dash-table{min-width:620px}.dash-scroll{overflow:auto}.dash-form{grid-template-columns:1fr}}
+@media(max-width:450px){.dash-grid,.dash-package-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -129,6 +133,21 @@ footer{background:#071229;color:#c4d2e9;padding:35px 0}.foot{display:flex;justif
 </section>
 
 </main>
+<section class="dashboard-area" id="dashboardArea">
+ <div class="wrap">
+  <div class="dash-card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0;color:#10264d">My AFFILIO Dashboard</h2><p id="dashWelcome" class="dash-muted">Account details</p></div><button class="dash-action" id="dashRefresh">Refresh</button></div><div id="dashStatus" class="dash-status">Loading account...</div></div>
+  <div class="dash-grid" id="dashStats"></div>
+  <div class="dash-card"><h3>My Packages & Upgrade Board</h3><p class="dash-muted">Locked package पर Upgrade करें। Upgrade approval से पहले आपका मौजूदा package चालू रहेगा।</p><div class="dash-package-grid" id="dashPackages"></div></div>
+  <div class="dash-card"><h3>My Affiliate Links</h3><p class="dash-muted">केवल आपके unlocked packages के links दिखेंगे।</p><div id="dashAffiliateLinks"></div></div>
+  <div class="dash-card"><h3>My Referrals</h3><div class="dash-scroll"><table class="dash-table"><thead><tr><th>Referral ID</th><th>Email</th><th>Commission</th><th>Status</th></tr></thead><tbody id="dashReferrals"></tbody></table></div></div>
+  <div class="dash-card"><h3>Payment History</h3><div class="dash-scroll"><table class="dash-table"><thead><tr><th>Type</th><th>Package</th><th>Amount</th><th>UTR</th><th>Status</th><th>Date</th><th>Admin Note</th></tr></thead><tbody id="dashPayments"></tbody></table></div></div>
+  <div class="dash-card"><h3>Wallet & Withdrawal</h3><div id="dashWallet" class="dash-muted"></div><form id="withdrawForm" class="dash-form"><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Withdrawal amount (₹)" required><select id="withdrawMethod" required><option value="">Payout Method</option><option>UPI</option><option>Bank Transfer</option></select><input id="withdrawDetails" placeholder="UPI ID / Bank account details" required><button class="dash-action" type="submit">Request Withdrawal</button></form><div id="withdrawMessage" class="auth-message"></div></div>
+  <div class="dash-card"><h3>Transactions & Withdrawals</h3><div class="dash-scroll"><table class="dash-table"><thead><tr><th>Type</th><th>Amount</th><th>Description / Details</th><th>Status</th><th>Date</th></tr></thead><tbody id="dashTransactions"></tbody></table></div></div>
+  <div class="dash-card"><h3>Training Videos</h3><div id="dashVideos" class="dash-muted">No videos available.</div></div>
+  <div class="dash-card"><h3>Daily Top 5 Leaderboard</h3><div class="dash-scroll"><table class="dash-table"><thead><tr><th>Rank</th><th>Name</th><th>Today's Earnings</th></tr></thead><tbody id="dashLeaderboard"></tbody></table></div></div>
+  <div class="dash-card"><button class="dash-action" id="dashboardLogout">Logout</button></div>
+ </div>
+</section>
 <footer><div class="wrap foot"><div><div class="brand">AFFI<span>LIO</span></div><small>LEARN • CONNECT • GROW</small></div><small>© AFFILIO. All rights reserved. · Terms · Privacy · Refund Policy</small></div></footer>
 <script>
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
@@ -164,6 +183,8 @@ const params=new URLSearchParams(location.search);
 const incomingRef=params.get('ref')||params.get('referral')||'';
 const incomingPackage=params.get('package')||params.get('plan')||'';
 const validAffiliateLink=Boolean(incomingRef && packageValues.includes(incomingPackage));
+// Preserve the sponsor code from the incoming affiliate URL for backend attribution.
+if(validAffiliateLink){$('referralCode').value=incomingRef;}else{$('referralCode').value='ADMIN';}
 let selectedPackageId='basic';
 let verificationTicket='';
 let otpVerifiedEmail='';
@@ -179,6 +200,36 @@ async function api(action,data={}){
  const result=await response.json();
  if(!response.ok||result.success===false)throw new Error(backendError(result));
  return result;
+}
+
+let currentDashboard=null;
+let registrationInProgress=false;
+const money=v=>'₹'+Number(v||0).toLocaleString('en-IN');
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dashRows(id,rows,make){const el=$(id);el.innerHTML=rows&&rows.length?rows.map(make).join(''):'<tr><td colspan="8" class="dash-muted">अभी कोई रिकॉर्ड नहीं है।</td></tr>';}
+function showDashboardStatus(message,type='pending'){$('dashStatus').textContent=message;$('dashStatus').style.background=type==='ok'?'#e8f8ee':type==='error'?'#fff0f0':'#fff5dc';$('dashStatus').style.color=type==='ok'?'#17643a':type==='error'?'#a32121':'#795400';}
+async function loadDashboard(){
+ if(!auth.currentUser)return;
+ const token=await auth.currentUser.getIdToken(true);
+ const d=await api('getDashboard',{idToken:token});currentDashboard=d;
+ $('dashboardArea').classList.add('active');$('authArea').classList.remove('active');$('paymentArea').classList.remove('active');
+ if(d.status==='PENDING_UTR'){showDashboardStatus('Registration draft saved है। उसी चुने हुए Package का Payment करके UTR submit करें।');$('dashWelcome').textContent=auth.currentUser.email||'';$('dashStats').innerHTML='';$('dashPackages').innerHTML='<p>Registration में चुना हुआ Package ही चुनें। यदि Affiliate Link से आए थे तो उसी Link वाला Package चुनें।</p><button class="dash-action" id="pendingContinuePayment">Continue to Payment</button>';$('pendingContinuePayment').addEventListener('click',()=>{selectedPackageId=d.selectedPackage||(d.user&&d.user.selectedPackage)||(validAffiliateLink?packageMap[incomingPackage].id:'basic');showPayment();});$('authArea').classList.add('active');$('signedInPanel').hidden=false;$('dashboardArea').scrollIntoView({behavior:'smooth'});return;}
+ if(d.status==='PAYMENT_REJECTED'){$('dashWelcome').textContent=auth.currentUser.email||'';$('dashStats').innerHTML='';$('dashPackages').innerHTML='<p>आपकी पिछली Payment Request Reject हुई है। Admin का कारण देखें और नया सफल भुगतान करके नया UTR Submit करें। पुराना UTR दोबारा इस्तेमाल न करें।</p><button class="dash-action" id="retryRejectedPayment">Retry Payment</button>';$('retryRejectedPayment').addEventListener('click',()=>{selectedPackageId=d.selectedPackage||(d.user&&d.user.selectedPackage)||'basic';showPayment();});showDashboardStatus((d.message||'Payment rejected. Please submit a new payment.')+(d.latestPayment&&d.latestPayment.adminNote?' Admin Note: '+d.latestPayment.adminNote:''),'error');$('dashboardArea').scrollIntoView({behavior:'smooth'});return;}
+ if(d.status!=='APPROVED'){showDashboardStatus(d.message||'Admin approval pending है। Account approve होने तक Dashboard locked रहेगा।',d.status==='BANNED'?'error':'pending');$('dashWelcome').textContent=auth.currentUser.email||'';$('dashStats').innerHTML='';$('dashPackages').innerHTML='';$('dashboardArea').scrollIntoView({behavior:'smooth'});return;}
+ const u=d.user||{},w=d.wallet||{};showDashboardStatus('Account Active — Admin approval complete.', 'ok');$('dashWelcome').textContent=(u.firstName||'')+' '+(u.lastName||'')+' · '+(u.email||'');
+ $('dashStats').innerHTML=`<div class="dash-stat">Current Package<strong>${safe((d.packages||[]).find(p=>p.id===u.selectedPackage)?.name||u.selectedPackage||'-')}</strong></div><div class="dash-stat">Available Wallet<strong>${money(w.availableBalance)}</strong></div><div class="dash-stat">Total Earned<strong>${money(w.totalEarned)}</strong></div>`;
+ const unlocked=String(u.unlockedPackages||'').split(',').filter(Boolean);const rank=(d.packages||[]).find(p=>p.id===u.selectedPackage)?.rank||1;
+ $('dashPackages').innerHTML=(d.packages||[]).map(p=>{const isUnlocked=unlocked.includes(p.id)||p.rank<=rank;return `<div class="dash-package"><b>${safe(p.name)}</b><div class="price">${money(p.price)}</div><p>${isUnlocked?'Unlocked':'Locked Package'}</p><button data-upgrade="${safe(p.id)}" ${isUnlocked?'disabled':''}>${isUnlocked?'Already Unlocked':'Upgrade'}</button></div>`;}).join('');
+ document.querySelectorAll('[data-upgrade]').forEach(b=>b.addEventListener('click',()=>{selectedPackageId=b.dataset.upgrade;showPayment();}));
+ const base=location.origin+location.pathname;const links=(d.packages||[]).filter(p=>unlocked.includes(p.id)||p.rank<=rank);$('dashAffiliateLinks').innerHTML=links.map(p=>{const url=base+'?ref='+encodeURIComponent(u.referralCode||'')+'&package='+p.price;return `<div><b>${safe(p.name)} Link</b><div class="dash-link">${safe(url)}</div><button class="dash-action" data-copy-link="${safe(url)}">Copy Link</button></div>`;}).join('')||'No affiliate links available.';
+ document.querySelectorAll('[data-copy-link]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copyLink);b.textContent='Copied';}catch(e){b.textContent='Copy manually';}}));
+ dashRows('dashReferrals',d.referrals||[],r=>`<tr><td>${safe(r.referralId)}</td><td>${safe(r.referredEmail)}</td><td>${money(r.commission)}</td><td>${safe(r.status)}</td></tr>`);
+ dashRows('dashPayments',d.paymentHistory||[],p=>`<tr><td>${safe(p.requestType||'REGISTRATION')}</td><td>${safe(p.packageName)}</td><td>${money(p.amount)}</td><td>${safe(p.utr)}</td><td>${safe(p.status)}</td><td>${safe(p.submittedAt)}</td><td>${safe(p.adminNote)}</td></tr>`);
+ $('dashWallet').textContent='Available: '+money(w.availableBalance)+' · Held: '+money(w.heldBalance)+' · Total withdrawn: '+money(w.totalWithdrawn);
+ const tx=(d.transactions||[]).map(t=>({type:t.type,amount:t.amount,description:t.description,status:t.status,date:t.createdAt}));const wd=(d.withdrawals||[]).map(x=>({type:'WITHDRAWAL',amount:x.amount,description:x.method+' · '+x.accountDetails,status:x.status,date:x.requestedAt}));dashRows('dashTransactions',tx.concat(wd),t=>`<tr><td>${safe(t.type)}</td><td>${money(t.amount)}</td><td>${safe(t.description)}</td><td>${safe(t.status)}</td><td>${safe(t.date)}</td></tr>`);
+ $('dashVideos').innerHTML=(d.videos||[]).map(v=>`<div class="dash-video"><b>${safe(v.title)}</b><p>${safe(v.description)}</p><a href="${safe(v.videoUrl)}" target="_blank" rel="noopener">Watch Video</a></div>`).join('')||'No training videos available.';
+ dashRows('dashLeaderboard',d.leaderboard||[],(x,i)=>`<tr><td>${i+1}</td><td>${safe(x.name)}</td><td>${money(x.earningsToday)}</td></tr>`);
+ $('dashboardArea').scrollIntoView({behavior:'smooth'});
 }
 function setSelectedPackageFromAmount(amount){
  const pkg=packageMap[String(amount)];
@@ -214,11 +265,11 @@ function paymentLink(pkg){return 'upi://pay?pa='+encodeURIComponent(upiAddress)+
 function showPayment(){
  const pkg=packageForId(selectedPackageId);
  $('authArea').classList.remove('active');$('paymentArea').classList.add('active');
- $('paymentPackage').textContent=pkg.name+' Package — ₹'+pkg.price.toLocaleString('en-IN');
+ $('paymentPackage').textContent=pkg.name+' Package — ₹'+pkg.price.toLocaleString('en-IN')+(currentDashboard&&currentDashboard.status==='APPROVED'?' · Upgrade Payment':' · Registration Payment');
  $('upiIdText').textContent=upiAddress;
  $('payWithUpi').href=paymentLink(pkg);
  $('upiQr').src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(paymentLink(pkg));
- $('paymentMethod').value='';$('upiMethodPanel').hidden=true;
+ $('paymentMethod').value='';$('upiMethodPanel').hidden=true;$('applyPayment').hidden=false;
  clearMessage('paymentMessage');history.replaceState(null,'','#payment');$('paymentArea').scrollIntoView({behavior:'smooth'});
 }
 function routeHash(){if(location.hash==='#login')showAuth('login');else if(location.hash==='#register')showAuth('register');else if(location.hash==='#home'){$('authArea').classList.remove('active');$('paymentArea').classList.remove('active');}}
@@ -258,7 +309,7 @@ $('registerForm').addEventListener('submit',async e=>{
  if(otpVerifiedEmail!==email||!verificationTicket){showMessage('registerMessage','पहले इसी Email पर आया OTP Verify करें।','err');return;}
  if(password.length<6||password!==confirm){showMessage('registerMessage','Password कम से कम 6 अक्षर का हो और दोनों Password एक जैसे हों।','err');return;}
  if(validAffiliateLink&&pkg.id!==packageMap[incomingPackage].id){showMessage('registerMessage','इस Affiliate Link का Package बदला नहीं जा सकता।','err');return;}
- const button=$('registerSubmit');button.disabled=true;button.textContent='Please wait…';
+ const button=$('registerSubmit');button.disabled=true;button.textContent='Please wait…';registrationInProgress=true;
  try{
   let user;
   try{const cred=await createUserWithEmailAndPassword(auth,email,password);user=cred.user;await updateProfile(user,{displayName:first+' '+last});}
@@ -270,7 +321,7 @@ $('registerForm').addEventListener('submit',async e=>{
   }
   selectedPackageId=pkg.id;$('signedInPackage').value=pkg.id;verificationTicket='';otpVerifiedEmail='';showPayment();
  }catch(err){showMessage('registerMessage',err.message||'Registration नहीं हो पाया।','err');}
- finally{button.disabled=false;button.textContent='Continue';}
+ finally{registrationInProgress=false;button.disabled=false;button.textContent='Continue';}
 });
 
 $('paymentMethod').addEventListener('change',()=>{
@@ -292,7 +343,7 @@ $('applyPayment').addEventListener('click',async()=>{
  try{
   const idToken=await auth.currentUser.getIdToken(true);
   const result=await api('submitPayment',{idToken,packageId:selectedPackageId,utr});
-  showMessage('paymentMessage','Payment request Admin को भेज दी गई है। Request ID: '+(result.paymentId||'Submitted')+'. Admin verification के बाद status update होगा।','ok');
+  showMessage('paymentMessage','Payment request Admin को भेज दी गई है। 24 घंटे तक verification का इंतजार करें। Request ID: '+(result.paymentId||'Submitted')+'. Admin की मंजूरी के बाद ही Account / Upgrade Active होगा।','ok');
   $('utrInput').value='';
   $('applyPayment').hidden=true;
  }catch(err){showMessage('paymentMessage',err.message,'err');}
@@ -302,7 +353,7 @@ $('backToHome').addEventListener('click',()=>{$('paymentArea').classList.remove(
 
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();clearMessage('loginMessage');$('loginSubmit').disabled=true;
- try{const cred=await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);const token=await cred.user.getIdToken(true);showMessage('loginMessage','Login successful. Payment pending है तो नीचे Continue Payment से UTR submit कर सकते हैं।','ok');$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');$('signedInText').textContent='Signed in as '+(cred.user.email||'user')+'. Admin approval मिलने तक dashboard locked रहेगा.';}
+ try{const cred=await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);showMessage('loginMessage','Login successful. Account details load हो रहे हैं।','ok');await loadDashboard();}
  catch(err){showMessage('loginMessage',friendlyError(err),'err');}
  finally{$('loginSubmit').disabled=false;}
 });
@@ -310,9 +361,12 @@ $('resetPassword').addEventListener('click',async e=>{e.preventDefault();const e
 $('continuePayment').addEventListener('click',()=>{selectedPackageId=$('signedInPackage').value||'basic';showPayment();});
 $('logoutButton').addEventListener('click',()=>signOut(auth));
 onAuthStateChanged(auth,user=>{
- if(user){$('signedInText').textContent='Signed in as '+(user.email||'user')+'. Account approval मिलने तक dashboard locked रहेगा.';$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');}
- else{$('signedInPanel').hidden=true;}
+ if(user){$('signedInText').textContent='Signed in as '+(user.email||'user')+'.';$('signedInPanel').hidden=false;$('registerPanel').hidden=true;$('loginPanel').hidden=true;$('authArea').classList.add('active');if(!registrationInProgress)loadDashboard().catch(err=>{showDashboardStatus(err.message,'error');$('dashboardArea').classList.add('active');});}
+ else{$('signedInPanel').hidden=true;$('dashboardArea').classList.remove('active');currentDashboard=null;}
 });
+$('dashRefresh').addEventListener('click',()=>loadDashboard().catch(e=>showDashboardStatus(e.message,'error')));
+$('dashboardLogout').addEventListener('click',()=>signOut(auth));
+$('withdrawForm').addEventListener('submit',async e=>{e.preventDefault();$('withdrawMessage').textContent='Submitting...';try{const idToken=await auth.currentUser.getIdToken(true);const r=await api('requestWithdrawal',{idToken,amount:$('withdrawAmount').value,method:$('withdrawMethod').value,accountDetails:$('withdrawDetails').value});$('withdrawMessage').textContent=r.message||'Withdrawal request submitted.';e.target.reset();await loadDashboard();}catch(err){$('withdrawMessage').textContent=err.message;}});
 function friendlyError(err){const c=err?.code||'';const map={'auth/email-already-in-use':'यह Email पहले से registered है। उसी Email और Password से sign in करके आगे बढ़ें।','auth/invalid-email':'Email address सही नहीं है।','auth/weak-password':'Password कम से कम 6 characters का रखें।','auth/invalid-credential':'Email या Password गलत है।','auth/too-many-requests':'बहुत बार कोशिश हुई है। थोड़ी देर बाद दोबारा करें।','auth/network-request-failed':'Internet connection जाँचें।'};return map[c]||(err?.message||'कृपया दोबारा कोशिश करें।');}
 if(location.hash==='#login')showAuth('login');
 </script>
