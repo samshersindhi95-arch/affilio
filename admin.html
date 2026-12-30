@@ -34,8 +34,11 @@ header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;pa
       <div class="stat"><small>Approved Users</small><strong id="sApproved">0</strong></div>
     </div>
     <nav class="nav" id="nav">
-      <button class="active" data-tab="payments">Payments / UTR</button>
-      <button data-tab="withdrawals">Withdrawals</button>
+      <button class="active" data-tab="registrations">Registration Approval</button>
+      <button data-tab="upgrades">Upgrade Approval</button>
+      <button data-tab="duplicateutrs">Duplicate UTR Attempts</button>
+      <button data-tab="payments">Payment History</button>
+      <button data-tab="withdrawals">Withdrawal Approval</button>
       <button data-tab="users">Users</button>
       <button data-tab="referrals">Referrals</button>
       <button data-tab="wallets">Wallets</button>
@@ -44,7 +47,10 @@ header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;pa
       <button data-tab="leaderboard">Leaderboard</button>
       <button data-tab="packages">Packages</button>
     </nav>
-    <section id="tab-payments" class="section active panel"><div class="topline"><h2>Payment Verification</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">यहाँ वही Payment Request दिखाई देगी जिसमें User ने UTR डालकर Apply / Submit किया है। भुगतान अपने बैंक/UPI रिकॉर्ड में जाँचने के बाद ही Approve करें। Approve होने पर ही नया Account Active होगा।</p><div id="paymentsTable"></div></section>
+    <section id="tab-registrations" class="section active panel"><div class="topline"><h2>New Account Registration Approval</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">सिर्फ नए Account की pending requests। बैंक/UPI में वास्तविक भुगतान जाँचने के बाद Approve दबाएँ। Approve होते ही User का Account Active होगा और Affiliate Link से आया हो तो योग्य Sponsor Commission अपने आप Wallet में दर्ज होगा।</p><div id="registrationRequestsTable"></div></section>
+    <section id="tab-upgrades" class="section panel"><div class="topline"><h2>Package Upgrade Approval</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">यहाँ केवल Upgrade requests आएँगी। Approve करने पर नया Package और उससे नीचे के Packages Unlock होंगे। Upgrade पर Referral Commission नहीं मिलेगा।</p><div id="upgradeRequestsTable"></div></section>
+    <section id="tab-duplicateutrs" class="section panel"><div class="topline"><h2>Duplicate UTR Attempts</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">किसी पहले से इस्तेमाल UTR को दोबारा जमा करने की कोशिशों का रिकॉर्ड। ऐसी कोशिश से नया Payment Request नहीं बनता।</p><div id="utrAttemptsTable"></div></section>
+    <section id="tab-payments" class="section panel"><div class="topline"><h2>Complete Payment History</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">Registration और Upgrade सहित सभी Payment Requests का रिकॉर्ड। Pending request का फैसला उसके अलग Approval Board से करें।</p><div id="paymentsTable"></div></section>
     <section id="tab-withdrawals" class="section panel"><div class="topline"><h2>Withdrawal Requests & Bank Details</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><p class="hint">नीचे accountDetails में User द्वारा भेजी गई पूरी बैंक / UPI जानकारी दिखाई देगी। इस Backend में यह विवरण एक text field के रूप में सेव होता है।</p><div id="withdrawalsTable"></div></section>
     <section id="tab-users" class="section panel"><div class="topline"><h2>Users</h2><button class="secondary small" onclick="refreshData()">Refresh</button></div><div id="usersTable"></div></section>
     <section id="tab-referrals" class="section panel"><h2>Referral Records</h2><div id="referralsTable"></div></section>
@@ -105,14 +111,19 @@ function table(target, headers, rows) {
 }
 function render() {
   const d=currentData; if(!d)return;
-  $("sUsers").textContent=d.users.length;
-  $("sPayments").textContent=d.payments.filter(x=>x.status==="PENDING").length;
-  $("sWithdrawals").textContent=d.withdrawals.filter(x=>x.status==="PENDING").length;
-  $("sApproved").textContent=d.users.filter(x=>x.status==="APPROVED").length;
+  $("sUsers").textContent=(d.users||[]).length;
+  $("sPayments").textContent=(d.payments||[]).filter(x=>x.status==="PENDING").length;
+  $("sWithdrawals").textContent=(d.withdrawals||[]).filter(x=>x.status==="PENDING").length;
+  $("sApproved").textContent=(d.users||[]).filter(x=>x.status==="APPROVED").length;
 
-  table("paymentsTable",["Submitted","User Full Details","Package / Amount","UPI ID","UTR / Reference","Status","Admin Action"],d.payments.map(p=>{const u=d.users.find(x=>String(x.uid)===String(p.uid))||{};const referrer=d.users.find(x=>String(x.uid)===String(u.referredBy))||{};return `<tr><td>${date(p.submittedAt)}</td><td><b>${esc(p.customerName||((u.firstName||"")+" "+(u.lastName||"")))}</b><br>${esc(p.email)}<br>Mobile: <b>${esc(u.phone||"—")}</b><br><span class="muted">UID: ${esc(p.uid)}</span><br>Referral: ${esc(u.referralCode||"—")}<br>Referred By: ${esc(referrer.firstName?referrer.firstName+" "+referrer.lastName:(u.referredBy||"Admin / Direct"))}</td><td>${esc(p.packageName)}<br><b>${money(p.amount)}</b></td><td>${esc(p.upiId)}</td><td><b>${esc(p.utr)}</b></td><td>${statusPill(p.status)}</td><td>${p.status==="PENDING"?`<div class="actions"><button class="success small" data-act="approvePay" data-id="${esc(p.paymentId)}" data-uid="${esc(p.uid)}">Approve</button><button class="danger small" data-act="rejectPay" data-id="${esc(p.paymentId)}" data-uid="${esc(p.uid)}">Reject</button><button class="secondary small" data-act="viewUser" data-id="${esc(p.uid)}">Full Account</button></div>`:`<button class="secondary small" data-act="viewUser" data-id="${esc(p.uid)}">Full Account</button>`}</td></tr>`;}));
+  const paymentRow = p => {const u=d.users.find(x=>String(x.uid)===String(p.uid))||{};const referrer=d.users.find(x=>String(x.uid)===String(u.referredBy))||{};const type=String(p.requestType||"REGISTRATION").toUpperCase();return `<tr><td>${date(p.submittedAt)}</td><td><b>${esc(p.customerName||((u.firstName||"")+" "+(u.lastName||"")))}</b><br>${esc(p.email)}<br>Mobile: <b>${esc(u.phone||"—")}</b><br><span class="muted">UID: ${esc(p.uid)}</span><br>Referred By: ${esc(referrer.firstName?referrer.firstName+" "+referrer.lastName:(u.referredBy||"Direct / Admin"))}</td><td><span class="pill">${esc(type)}</span><br>${esc(p.packageName)}<br><b>${money(p.amount)}</b></td><td>${esc(p.upiId||"—")}</td><td><b>${esc(p.utr)}</b></td><td>${statusPill(p.status)}</td><td><div class="actions">${p.status==="PENDING"?`<button class="success small" data-act="approvePay" data-id="${esc(p.paymentId)}" data-uid="${esc(p.uid)}">Approve</button><button class="danger small" data-act="rejectPay" data-id="${esc(p.paymentId)}" data-uid="${esc(p.uid)}">Reject</button>`:""}<button class="secondary small" data-act="viewUser" data-id="${esc(p.uid)}">Full Account</button></div></td></tr>`;};
+  const paymentHeaders=["Submitted","User Details","Request / Package / Amount","UPI ID","UTR","Status","Admin Action"];
+  table("registrationRequestsTable",paymentHeaders,(d.registrationRequests||[]).map(paymentRow));
+  table("upgradeRequestsTable",paymentHeaders,(d.upgradeRequests||[]).map(paymentRow));
+  table("paymentsTable",paymentHeaders,(d.payments||[]).map(paymentRow));
+  table("utrAttemptsTable",["Attempted At","Email","UID","Entered UTR","Normalized UTR","Reason"],(d.utrAttempts||[]).map(a=>`<tr><td>${date(a.attemptedAt)}</td><td>${esc(a.email)}</td><td>${esc(a.uid)}</td><td><b>${esc(a.utr)}</b></td><td>${esc(a.utrNormalized)}</td><td>${esc(a.reason)}</td></tr>`));
   table("withdrawalsTable",["Requested","User","Amount","Method","Complete Bank / UPI Details","Status","Admin Action"],d.withdrawals.map(w=>`<tr><td>${date(w.requestedAt)}</td><td>${esc(w.email)}<br><span class="muted">${esc(w.uid)}</span></td><td>${money(w.amount)}</td><td>${esc(w.method)}</td><td><div class="detail">${esc(w.accountDetails)}</div></td><td>${statusPill(w.status)}</td><td>${w.status==="PENDING"?`<div class="actions"><button class="success small" data-act="paidWd" data-id="${esc(w.withdrawalId)}">Mark Paid</button><button class="danger small" data-act="rejectWd" data-id="${esc(w.withdrawalId)}">Reject</button></div>`: `<span class="muted">${esc(w.transferReference||w.adminNote||"—")}</span>`}</td></tr>`));
-  table("usersTable",["Name","Email","Phone","Referral Code","Package","Status","Created","Full Account"],d.users.map(u=>`<tr><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.referralCode)}</td><td>${esc(u.selectedPackage)} (${money(u.packagePrice)})</td><td>${statusPill(u.status)}</td><td>${date(u.createdAt)}</td><td><button class="small" data-act="viewUser" data-id="${esc(u.uid)}">View Full Account</button></td></tr>`));
+  table("usersTable",["Name","Email","Phone","Referral Code","Package","Account / Payment Status","Created","Admin Actions"],d.users.map(u=>{const banned=String(u.accountState||"ACTIVE").toUpperCase()==="BANNED";return `<tr><td>${esc(u.firstName)} ${esc(u.lastName)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${esc(u.referralCode)}</td><td>${esc(u.selectedPackage)} (${money(u.packagePrice)})</td><td>${statusPill(u.status)}<br>${banned?'<span class="pill danger">BLOCKED</span>':'<span class="muted">ACTIVE ACCESS</span>'}${banned&&u.banReason?`<br><small>${esc(u.banReason)}</small>`:""}</td><td>${date(u.createdAt)}</td><td><div class="actions"><button class="small" data-act="viewUser" data-id="${esc(u.uid)}">View Full Account</button>${banned?`<button class="success small" data-act="unbanUser" data-id="${esc(u.uid)}">Unblock</button>`:`<button class="danger small" data-act="banUser" data-id="${esc(u.uid)}">Block</button>`}</div></td></tr>`;}));
   table("referralsTable",["Date","Referral Code","Referrer UID","Referred Email","Status","Commission"],d.referrals.map(r=>`<tr><td>${date(r.createdAt)}</td><td>${esc(r.referrerCode)}</td><td>${esc(r.referrerUid)}</td><td>${esc(r.referredEmail)}</td><td>${statusPill(r.status)}</td><td>${money(r.commission)}</td></tr>`));
   table("walletsTable",["UID","Available","Held","Total Earned","Total Withdrawn","Updated"],d.wallets.map(w=>`<tr><td>${esc(w.uid)}</td><td>${money(w.availableBalance)}</td><td>${money(w.heldBalance)}</td><td>${money(w.totalEarned)}</td><td>${money(w.totalWithdrawn)}</td><td>${date(w.updatedAt)}</td></tr>`));
   table("transactionsTable",["Date","UID","Type","Amount","Description","Reference","Status"],d.transactions.map(t=>`<tr><td>${date(t.createdAt)}</td><td>${esc(t.uid)}</td><td>${esc(t.type)}</td><td>${money(t.amount)}</td><td>${esc(t.description)}</td><td>${esc(t.referenceId)}</td><td>${statusPill(t.status)}</td></tr>`));
@@ -199,6 +210,14 @@ document.addEventListener("click",async e=>{
     const ref=prompt("Actual bank / UPI transfer reference डालें:");
     if(!ref)return;
     await api("adminMarkWithdrawalPaid",{withdrawalId:id,transferReference:ref,adminNote:"Manually transferred by admin"});
+  }else if(act==="banUser"){
+    const reason=prompt("User account block karne ka reason likhein:","Admin blocked this account.");
+    if(reason===null)return;
+    if(!confirm("Is user ka dashboard aur protected actions block ho jayenge. User ka wallet, payment aur referral data delete nahi hoga. Continue?"))return;
+    await api("adminBanUser",{uid:id,reason:reason.trim()||"Admin blocked this account."});
+  }else if(act==="unbanUser"){
+    if(!confirm("Is user ka account unblock karke pehle wala payment/approval status restore karna hai?"))return;
+    await api("adminUnbanUser",{uid:id});
   }else if(act==="deleteVideo"){
     if(!confirm("यह video delete करना है?"))return;
     await api("adminDeleteVideo",{videoId:id});
